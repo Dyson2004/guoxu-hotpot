@@ -483,3 +483,14 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 - **≤920px 的頂部間距**：`.hero{min-height:auto}` 之後，`.hero-left` 不再有被撐高容器置中時留下的空間，而 `styles.css:843` 的 `.hero-left` 上內距是 0，因此在檔尾補 `.hero-left{padding:24px 0 28px}`（≤680px `22px 0 24px`）。`styles.css:843` 本身不動——該條是內頁與首頁共用的排版邏輯，改了會連帶影響其他頁。
 - **≤680px 照片滿版修正**：`.hero .hero-photo{padding:0;margin:0 -22px}`。這修掉一個長年問題：`styles.css:1170` 的 `.hero .hero-photo{padding:12px 12px 0}` 是無條件宣告、且排在 `:1129` 的 `@media(max-width:680px){.hero .hero-photo{padding:0;border-radius:0}}` 之後；兩者特異性相同（0,2,0），由排在後面的 `:1170` 勝出，因此手機照片其實一直沒有真正滿版。同段補 `.hero-photo figcaption{padding:12px 22px 14px}` 蓋回 `:850` 的手機內距，讓圖說在照片出血後仍對齊 22px 容器邊。
 - **Density Budget**：疊紙維持 `rotate(-1.2deg)`、≤920px `-0.8deg`（本輪未改值）；全站主傾斜仍只有 hero 照片 1°、`.menu-board` 1°、`.circle-label` 7° 三個，不新增第四個角度、不新增手工元素類別。本輪唯一新增的 `--yellow` 大面積用法是 `.hero-media::before` 疊紙底板（見 Colors 例外）；`.hero-ribbon` 是版面元件，不計入紙片或手工元素。
+
+## 2026-11-30 登記：頁尾快速導覽收斂與營業時間時刻表
+
+本輪只動深色頁尾（`footer.footer--deep`）的第二、第三欄：`styles.css` 追加三十＋7 檔 HTML 的 `.footer-nav`（每檔刪一個連結）＋6 頁的營業時間欄改 `dl.footer-hours`。不新增色票、不新增斷點、不改任何營業時間字串與價格。
+
+- **快速導覽 7 → 6 項**：移除 `<a href="index.html#hours">營業時間</a>`，其餘 6 項與 header 導覽逐項相同（首頁／菜單／店內環境／怎麼來／鍋品介紹／吃鍋指南）。理由：營業時間在頁尾出現三次（nav、隔壁整欄時刻表、`.footer-bottom` 的 `.ink-link`），砍掉 nav 那一個不損失入口，且讓 header 與 footer 導覽一字不差。7 檔（含 404 簡化頁尾）同步。
+- **桌機 ≥921px 改 2 欄**：`grid-template-columns:repeat(2,1fr)`＋`gap:0 12px`＋`a{padding:12px 6px}`，欄高由 7×44≈308px 收到 3 列×44≈132px，四欄高度才站得平。不是新模式——≤680px 自 2026-11-23 追加十二起本來就是 2 欄（`styles.css:1212`），桌機只是把同一套拉到 ≥ 側；681–920px 維持既有單欄（該區間頁尾是 2 欄 grid，導覽單欄才不會擠）。
+- **`.nav-sub` 虛線在頁尾內收掉**：原本 `a[href="visit.html"] + .nav-sub::before` 的虛線分隔掛在「怎麼來」後面，進格子後會歪在「鍋品介紹」左側，故 `footer.footer--deep .footer-nav a[href="visit.html"]+.nav-sub::before{content:none}` 並把 `margin-inline-start` 歸零。次要項的層級改由既有 `nav-sub`（13px／400／`--sand` 較淡）表達，不另加線索。header 導覽的虛線不受影響。
+- **`.footer-hours`（新元件類別，只存在於深色頁尾）**：`<dl>` 內三個 `<div>`，每列 `display:flex;align-items:baseline;gap:8px`——`dt` 固定寬（`flex:0 0 auto`，`--sand` 14px）、`dt::after` 是 `flex:1 1 auto` 的 `border-bottom:1px dashed var(--line)` 引導線（`translateY(-3px)` 對齊基線）、`dd` 右對齊（`flex:0 0 auto`，`--on-red` 14px／900／`font-variant-numeric:tabular-nums`）。`--line` 只作虛線、不作文字色；三行時間右緣成一直線。
+- **週六標記**：`.footer-hours .is-sat dd{color:var(--yellow)}`——`--yellow` 是深色頁尾既有可用色（與 `.footer-heading`／`.footer-phone` 同），用來標記「唯一中午開鍋」。`--note` 仍不得用於深底。
+- **內容搬移**：「（全日供餐）」原本夾在週六時間前、把三行時間推歪，改為下方 `.footer-muted` 一行「週六全日供餐・唯一中午開鍋」；時間字串 `17:00–21:30`／`11:00–21:30` 一字未改，「用餐 90 分鐘・免訂位・現場候位」保留。404 是簡化頁尾（無營業時間欄），只改 nav。
