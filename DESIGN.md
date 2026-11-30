@@ -293,7 +293,7 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 
 - **佈局**: inline-flex、gap 7px、margin 0；paper 底＋2px 墨棕框＋2px 硬陰影（`2px 2px 0 var(--ink)`）；font-size 13px、字重 900、line-height 1.4；padding 5px 12px；`font-variant-numeric: tabular-nums`；`white-space: normal`；`min-height: 44px`（觸控目標下限，2026-11-15 補，取代原本 28px 實高的例外）。
 - **圓點** `.dot`: 8px、正圓；營業中 var(--green)（帶脈動環，reduced-motion 下關閉）、未營業 var(--red)、閒置 var(--dot-idle)。
-- **≤920px**: 內頁徽章併入頁首第一行（order 2、padding 5px 10px）；首頁徽章改置 hero，同樣轉短句；`.open-now-text` 退為 sr-only 全句，`::after` 改顯示 `data-mobile` 短字（開鍋中・21:30／N 分後開鍋／今天 17:00 開鍋／明天 17:00 開鍋／週六 11:00 開鍋）；JS 關閉時 `data-mobile` 缺席，以 CSS2.1 相容雙宣告 fallback 為「營業時間」（2026-11-13：預設 `.open-now--head::after{content:"營業時間"}`、`.open-now--head[data-mobile]::after{content:attr(data-mobile)}`；雙參數 `attr(name,fallback)` 為 CSS Values Level 4 語法，Firefox 會整行丟棄）。`.open-now` 連結（5 頁）內另有句首全形逗號的 sr-only「，看完整營業時間」，讀屏在連結後補讀目的地。
+- **≤920px**: 內頁徽章併入頁首第一行（order 2、padding 5px 10px）；首頁徽章改置 hero，同樣轉短句；`.open-now-text` 退為 sr-only 全句，`::after` 改顯示 `data-mobile` 短字（開鍋中・21:30／N 分後開鍋／今天 17:00 開鍋／明天 17:00 開鍋／週六 11:00 開鍋）；JS 關閉時 `data-mobile` 缺席，以 CSS2.1 相容雙宣告 fallback 為「營業時間」（2026-11-13：預設 `.open-now--head::after{content:"營業時間"}`、`.open-now--head[data-mobile]::after{content:attr(data-mobile)}`；雙參數 `attr(name,fallback)` 為 CSS Values Level 4 語法，Firefox 會整行丟棄）。`.open-now` 連結（6 頁）內另有句首全形逗號的 sr-only「，看完整營業時間」，讀屏在連結後補讀目的地。
 - **`aria-live="polite"`**: 掛在徽章本體；script.js 只在文字實際改變時寫入。
 - **靜態 fallback**: JS 關閉時桌機讀到 HTML 靜態句「平日晚間 17:00–21:30，週六 11:00–21:30」。
 
@@ -306,7 +306,8 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 - **首屏 hero 吉祥物**（2026-11-14，**2026-11-18 退役**）：`<picture>` 先給 `assets/mascot-hero.webp`（377×391、約 18KB）＋PNG fallback `assets/mascot-hero.png`；`.hero-right picture{display:contents}` 讓 `<img>` 仍是 `.hero-right` 的 flex item，原 `.mascot` 寬度、rotate(-4deg)、drop-shadow 不變；`fetchpriority="high"` 保留在 img（首屏不 lazy）。**2026-11-18 起首頁 hero 不再使用大吉祥物與 `.hero-right`／`.hero-arc`**：改由照片卡 `.hero-photo` 領銜（見下節），吉祥物只在卡右下角以 78px 小貼紙出現（紙白底＋2px 框＋2px 硬陰影、`−6°`，非 `drop-shadow`）。
 - **吉祥物對外圖**（2026-11-14）：`index.html` `.about-image`（377×391）與 `guide.html` `.guide-lead`（188×195）同一張改用 `mascot-transparent.png`＋`mascot-transparent.webp`（377×391，webp 21,416B／png 131,872B），皆為 `<picture>`＋WebP `<source>`、PNG 作 `<img src>` fallback；`.about-image picture,.guide-lead picture{display:contents}` 沿用 hero 的做法，讓 `<img>` 繼續當版面盒，尺寸與間距不變。
 - **照片 fallback 的 `srcset`**（2026-11-14）：`index.html`／`pot.html`／`menu.html` 每張照片的 `<img>` 除 `src` 外再帶 `-800.jpg 800w`＋`-400.jpg 400w`，`<source>` 仍先給 WebP（首頁 hero 卡照片除外：單一 JPEG、無 `<source>`、無 `srcset`，見下節）。注意 `<img>` 未帶 `sizes`，`w` 描述子按預設 `sizes="100vw"` 換算，手機 DPR≥2 仍會選 800w，400w 主要只在 DPR 1 生效。
-- **文字卡 `.pot-photo--text`（pot.html）**（2026-11-14）：5 張無照片鍋物用 `--board` 底＋2px 墨棕邊＋4px 硬陰影，內縮 10px `--dash` 虛線框；中央單字 monogram 48–56px／900／`--deep`，整塊 `aria-hidden`，名稱由 `<h3>` 提供。足印同 `.pot-photo`（aspect-ratio 1440/1053、14px 下距），13 張有照片的卡不受影響。
+- **文字卡 `.pot-photo--text`（pot.html）**（2026-11-14；**2026-11-30 起 pot.html 已無使用者，改由 `.pot-photo--brand` 接手，規則保留未刪**）：5 張無照片鍋物用 `--board` 底＋2px 墨棕邊＋4px 硬陰影，內縮 10px `--dash` 虛線框；中央單字 monogram 48–56px／900／`--deep`，整塊 `aria-hidden`，名稱由 `<h3>` 提供。足印同 `.pot-photo`（aspect-ratio 1440/1053、14px 下距），13 張有照片的卡不受影響。
+- **`.pot-photo--brand`（2026-11-30 登記）**：用途——4 個無實拍照鍋物改用吉祥物圖（`mascot-transparent.png`／`.webp`，377×391），取代原文字 monogram 卡；`.pot-photo--text` 自 `pot.html` 全面退場（規則保留未刪）。規格——沿用 `.pot-photo` 的 2px 墨棕邊＋4px 硬陰影＋`aspect-ratio:1440/1053`；`--board` 底、內縮 10px `--dash` 虛線框（與 `.pot-photo--text` 同語彙）；`picture{display:contents}` 讓 `<img>` 直接當 flex item、`img{width:52%}` 置中、`height:auto` 不被 cover 裁切。為何用 `display:contents`——`.pot-photo picture{width:100%;height:100%}`（`styles.css:405`）會讓 `<picture>` 撐滿卡片，`<img>` 只會靠左；沿用 `.hero-right picture`／`.about-image picture` 的既有做法。無新增色票、無漸層、無 `filter`、無模糊陰影；素食鍋不得配葷食照，此寫法符合紅線。
 - **超值海鮮拼盤格** `.platter-grid`／`.platter-item`（menu.html）：桌機 4 欄 → 920px 以下 2 欄；格項紙白底、2px 邊＋2px 硬陰影、內距 8px；figcaption 14px，`<b>` 為深紅 var(--deep) 字重 900。
 - **內文 inline 連結**（`.ink-link`）：鍋湯深紅字＋900 字重，紅色 `text-decoration` 下劃線（thickness 2px、offset 6px）貼著字形畫；跨行時 `box-decoration-break:clone` 讓每行片段各自完整呈現 3px 水平內距與下劃線（內距對稱抵消 margin，不影響字位）；行內連結屬 WCAG 2.5.8 inline 例外，不強求 44px 觸控目標（2026-11-13 移除 padding-block:14px——hover 底色曾遮蓋上下行）。**無 hover 底色**（2026-11-13，附註性質；亮黃紙底 hover 僅保留給 `a.board-row`、`.menu-shortcut a`、`.faq-item summary` 等區塊連結）；下劃線＋紅字為連結訊號，鍵盤由全域 `a:focus-visible` 3px 紅框負責。電話在首頁資訊卡為純文字，不做 tel: 連結（2026-11-12）。
 
@@ -437,6 +438,8 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 - **不帶「元」**：價格區間（A–B）、以「起」結尾（N 起）、純數量。例：`.board-row` 的 170–200、190–250（區間）、30 起（「起」尾）、190（三款）（純數量）。
 - **同句多數值沿用語境**：hero 價標「170 元起・多數 190」中的「多數 190」沿用前句「170 元起」的「元」語境，不重加元。
 - **稽核準則**：修改或稽核價格文案時以此規則為準；新增任何單筆金額數字必帶元。
+
+**`space.html` 元件組成（2026-11-30 登記）**：全部重用既有元件——`.page-head`（h1＋p，**不用** `.small-label`，`styles.css:347` 已登記該寫法退場）、`.section-top`、`.pot-cards`／`.pot-card`／`.pot-lede`（自助吧 6 張，無照片）、`.table-note`、`dl.info-rows`、`.page-cta`、`footer.footer--deep`。**本輪未新增任何 CSS。**
 
 ## Do's and Don'ts
 

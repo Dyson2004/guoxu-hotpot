@@ -1609,3 +1609,9 @@ a.open-now--head:active{transform:translateY(1px);box-shadow:none}
    只追加，不改上方既有規則
    ============================================================ */
 body.page-404{min-height:100svh}
+
+/* 2026-11-30 追加二十九：無實拍照鍋物的品牌圖卡 */
+.pot-photo--brand{display:flex;align-items:center;justify-content:center;background:var(--board);position:relative}
+.pot-photo--brand::before{content:"";position:absolute;inset:10px;border:1px dashed var(--dash);pointer-events:none}
+.pot-photo--brand picture{display:contents}
+.pot-photo--brand img{width:52%;height:auto}
