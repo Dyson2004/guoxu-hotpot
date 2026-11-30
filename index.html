@@ -34,6 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero-photo-800.webp" type="image/webp" imagesrcset="assets/hero-photo-400.webp 400w, assets/hero-photo-800.webp 800w, assets/hero-photo-1000.webp 1000w" imagesizes="(min-width:921px) 620px, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -138,7 +139,8 @@
     <div class="hero-media">
     <figure class="hero-photo">
       <picture>
-        <img src="assets/og-image.jpg" width="1200" height="630" alt="三鍋入鍋前的生鮮食材配置，桌邊附醬料、青蔥與辣椒" fetchpriority="high" decoding="async">
+        <source type="image/webp" srcset="assets/hero-photo-400.webp 400w, assets/hero-photo-800.webp 800w, assets/hero-photo-1000.webp 1000w" sizes="(min-width:921px) 620px, 100vw">
+        <img src="assets/hero-photo-800.jpg" srcset="assets/hero-photo-400.jpg 400w, assets/hero-photo-800.jpg 800w, assets/hero-photo-1000.jpg 1000w" sizes="(min-width:921px) 620px, 100vw" width="1000" height="625" alt="三鍋入鍋前的生鮮食材配置，桌邊附醬料、青蔥與辣椒" fetchpriority="high" decoding="async">
       </picture>
       <img class="hero-photo__mascot" src="assets/mascot-hero-148.png" srcset="assets/mascot-hero-74.png 74w, assets/mascot-hero-148.png 148w" sizes="78px" width="74" height="77" alt="" decoding="async">
       <figcaption>照片為入鍋前的生鮮食材配置。</figcaption>
