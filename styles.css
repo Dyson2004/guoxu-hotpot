@@ -1602,3 +1602,30 @@ footer.footer--deep .footer-hours .is-sat dd{color:var(--yellow)}
 @media(min-width:921px) and (max-width:1100px){
   footer.footer--deep .footer-hours dt{font-size:13px}
 }
+
+/* ============================================================
+   2026-12-01 追加三十一：窄桌機 921–1100px 頁首導覽防擠壓＋觸控下限（append-only）
+   1) 921–1000 內頁 header 在 6 項導覽下會把連結擠到折行（怎麼來 3 行、nav 88px、
+      header 90px）。在既有 `@media(min-width:921px) and (max-width:1100px)` 內
+      收緊組間距／組內距、連結左右內距、組間留白、CTA 內距，並 `white-space:nowrap`
+      ＋`flex-wrap:nowrap`，單行不折行、不重疊、不裁切；6 項維持可讀；
+      `aria-current="page"` 紅底奶油字貼紙（另由 `@media(min-width:921px)` 既有規則提供）
+      與 `forced-colors` 非色彩線索（2px border／currentColor，見既有規則）不動；
+      不隱藏任何導覽；不新增斷點（沿用既有 921–1100 範圍）。
+   2) 觸控下限：`.header nav a` 補 `min-width/min-height:44px`（修 921 實測 41px、
+      no-JS 平鋪 40px 等 <44 情形；不靠縮小目標）。
+   3) 404 `.footer-nav a` 補 `min-width/min-height:44px`（修 ≥920 實測寬 40px；高度本已 44）。
+   只用既有色票與數值；不新增 hex/token/漸層/filter/模糊陰影；不新增斷點；不動 outline；
+   `forced-colors`／`prefers-reduced-motion`／`prefers-contrast`／no-JS／paper-grain／
+   無水平捲動（320/360/920/921/1000/1100）不變；不觸碰追加二十九 `.pot-photo--brand` 等；
+   不改 HTML／script.js／PRODUCT.md／sitemap.xml。
+   ============================================================ */
+@media(min-width:921px) and (max-width:1100px){
+  .navwrap{gap:14px}
+  .header nav{gap:8px;flex-wrap:nowrap}
+  .header nav a{white-space:nowrap;min-width:44px;min-height:44px;padding-inline:6px}
+  .header nav a[href="visit.html"] + .nav-sub{margin-inline-start:12px}
+  .header-cta{padding:9px 13px;min-height:44px}
+}
+.header nav a{min-width:44px;min-height:44px}
+.page-404 .footer-nav a{min-width:44px;min-height:44px}
