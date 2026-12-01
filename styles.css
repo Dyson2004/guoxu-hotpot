@@ -21,11 +21,6 @@
 
 .ink-link{color:var(--red);font-weight:900;border-bottom:2px solid var(--red)}
 
-/* 首屏：事實貼紙（門口價目牌；價格用芥末黃，其餘紙白） */
-.hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 0;padding:0}
-.hero-facts li{background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);border-radius:4px;padding:7px 12px;font-size:16px;line-height:1.5;font-weight:900;color:var(--ink)}
-.hero-facts li.hero-price{background:var(--yellow);color:var(--deep);font-weight:900;font-size:16px;font-variant-numeric:tabular-nums;transform:rotate(-1deg)}
-
 /* 價目牌：可點的列 */
 a.board-row{transition:background .15s}
 a.board-row:hover,a.board-row:focus-visible{background:var(--highlight)}
@@ -215,8 +210,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
   .footer-inner{flex-wrap:wrap}
   .page-head{padding:40px 0 34px}
   .menu-page{padding:44px 0 40px}
-  .hero-facts{gap:6px}
-  .hero-facts li{font-size:16px}
   .menu-block{padding:44px 0 0}
   .price-table{max-width:none}
   .price-table th,.price-table td{padding:13px 14px}
@@ -855,23 +848,12 @@ html{--header-h:64px}
    單條紙白盒，項間 1px --dash 虛線分隔，無獨立 chip
    桌機：3 款項並排，手機：雙欄第 3 項跨欄帶底虛線
    ============================================================ */
-/* 2026-11-24 登記：此為死規則，index.html 已無 .hero-facts 元素（2026-11-24 改由 .hero-ribbon 承接）；以下各處 .hero-facts 規則僅存史錄，勿引用、勿以此為例 */
-
 /* 桌機：單條紙白事實帶、項目排列與間距 */
 .hero h1{margin-bottom:12px}
 .hero p{font-size:17px;line-height:2;margin:0}
-.hero-facts{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,auto);width:fit-content;background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);border-radius:4px;overflow:hidden;gap:0}
-.hero-facts li{background:transparent;border:0;box-shadow:none;border-radius:0;padding:8px 14px;font-size:15px;font-weight:900;line-height:1.5;color:var(--ink);white-space:nowrap}
-.hero-facts li+li{border-inline-start:1px dashed var(--dash)}
 .hero-links{margin-top:28px}
 .open-now--hero{margin-top:14px}
 
-/* ≤680px：手機雙欄，第 3 項跨欄並帶底虛線作區分 */
-@media(max-width:680px){
-  .hero-facts{grid-template-columns:1fr 1fr;width:100%}
-  .hero-facts li{font-size:15px}
-  .hero-facts li:nth-child(3){grid-column:1/-1;border-inline-start:0;border-block-start:1px dashed var(--dash);font-size:14px}
-}
 /* ============================================================
    2026-11-18 追加三：整站紙紋＋手工疊紙／襯紙細線／摺角
    只新增規則、覆寫既有樣式；未改動任何舊規則。
@@ -885,17 +867,16 @@ body{background-image:var(--paper-grain);background-size:96px 96px;background-re
 .header{background-image:var(--paper-grain);background-size:96px 96px;background-repeat:repeat}
 .hero{background-image:var(--paper-grain);background-size:96px 96px;background-repeat:repeat}
 .hero-photo{background-image:var(--paper-grain);background-size:96px 96px;background-repeat:repeat}
-.hero-facts{background-image:var(--paper-grain);background-size:96px 96px;background-repeat:repeat}
 .pot-item{background-image:var(--paper-grain);background-size:96px 96px;background-repeat:repeat}
 .menu-board{background-image:var(--paper-grain);background-size:96px 96px;background-repeat:repeat}
 .contact{background-image:var(--paper-grain);background-size:96px 96px;background-repeat:repeat}
 
 /* 無障礙：強制色彩／高對比偏好下移除紙紋 */
 @media (forced-colors: active){
-  body,.header,.hero,.hero-photo,.hero-facts,.pot-item,.menu-board,.contact{background-image:none}
+  body,.header,.hero,.hero-photo,.pot-item,.menu-board,.contact{background-image:none}
 }
 @media (prefers-contrast: more){
-  body,.header,.hero,.hero-photo,.hero-facts,.pot-item,.menu-board,.contact{background-image:none}
+  body,.header,.hero,.hero-photo,.pot-item,.menu-board,.contact{background-image:none}
 }
 
 /* 手工疊紙（疊紙往左下露出邊緣；.hero-photo 既有 rotate(1deg) 保留成對） */
@@ -943,9 +924,6 @@ body{background-image:var(--paper-grain);background-size:96px 96px;background-re
 @media(max-width:680px){.logo img{width:44px;height:46px}}
 
 /* ===== 2026-11-19 追加九：hero 兩層（顆粒 tile + 滿版 cover） ===== */
-.hero{background-image:url("assets/hero-fiber.png"),url("assets/hero-cover.webp");background-size:192px 192px,cover;background-repeat:repeat,no-repeat;background-position:0 0,center 45%}
-@media (forced-colors: active){.hero{background-image:none}}
-@media (prefers-contrast: more){.hero{background-image:none}}
 
 /* ============================================================
    2026-11-21 追加：共用元件對齊紙板新粗野主義（_1 參考版）
@@ -962,8 +940,8 @@ body{background-image:var(--paper-grain);background-size:96px 96px;background-re
   --shadow-3:6px 6px 0 var(--ink);
 }
 
-/* (2) 卡片圓角（上限 10px）；hero-facts 維持單條紙白事實帶，只換圓角 */
-.pot-item,.visit-card,.pot-card,.contact-right,.hero-facts{border-radius:var(--radius-md)}
+/* (2) 卡片圓角（上限 10px） */
+.pot-item,.visit-card,.pot-card,.contact-right{border-radius:var(--radius-md)}
 .menu-board{border-radius:var(--radius-lg)}
 .faq-item{border-radius:var(--radius-md)}
 .hours-table{border-radius:var(--radius-md)}
@@ -1109,7 +1087,7 @@ footer.footer--deep .footer-social img{background:none;border-radius:0}
 
 /* ============================================================
    2026-11-23 追加七：首頁 hero 第一屏滿版＋樣式對齊 _1
-   只追加，不改上方既有規則；hero 點紋背景與 .hero-facts 不動
+   只追加，不改上方既有規則；hero 點紋背景不動
    ============================================================ */
 .hero{min-height:calc(100vh - var(--header-h))}
 .hero{min-height:calc(100svh - var(--header-h) - 2px);display:flex;flex-direction:column;justify-content:center}
@@ -1175,17 +1153,6 @@ body{background-image:none}
 .header nav a:not([aria-current="page"]):focus-visible{background:var(--highlight);border-color:var(--ink);color:var(--ink);box-shadow:var(--shadow-1);transform:translate(-1px,-1px)}
 
 
-
-/* ============================================================
-   2026-11-23 追加九：921–1100px hero-facts 2 欄（第 3 項跨欄）
-   只追加，不改上方既有規則
-   ============================================================ */
-@media(min-width:921px) and (max-width:1100px){
-  .hero-facts{grid-template-columns:1fr 1fr;width:100%}
-  .hero-facts li{font-size:15px;padding:8px 12px}
-  .hero-facts li:nth-child(3){grid-column:1/-1;border-inline-start:0;border-block-start:1px dashed var(--dash);font-size:14px}
-  .hero-facts li+li{border-inline-start:1px dashed var(--dash)}
-}
 
 /* ============================================================
    2026-11-23 追加十：hero CTA hover 受 reduced-motion 管制
@@ -1444,16 +1411,6 @@ a.open-now--head:active{transform:translateY(1px);box-shadow:none}
    2026-11-24 追加二十四：Hero reflow（事實帶可換行、CTA 可 wrap）
    ============================================================ */
 
-/* 事實帶 li：允許換行，避免 overflow:hidden 裁切長文字
-   正常寬度維持 inline 並排；空間不足才換行 */
-.hero-facts li{
-  white-space:normal;
-  min-width:0;
-  overflow-wrap:anywhere;
-}
-/* 外殼 max-width 防止撐開父容器造成水平捻動 */
-.hero-facts{ max-width:100% }
-
 /* CTA 列：允許換成兩行，不超出 Hero、不裁字 */
 .hero .hero-links{ flex-wrap:wrap }
 .hero .hero-links > *{ max-width:100% }
@@ -1516,7 +1473,7 @@ a.open-now--head:active{transform:translateY(1px);box-shadow:none}
    1) 拆掉 .hero 的 860px 上限，首屏撐滿視窗、帶子貼底
    2) 開鍋晶片恢復靜態硬陰影
    3) 右欄疊紙換芥末黃、照片改 16:10
-   4) .hero-facts 與 .hero-photo__price 已從 HTML 移除，本檔舊規則留待除役
+   4) .hero-photo__price 已從 HTML 移除，本檔舊規則留待除役
    只追加，不改上方既有規則
    ============================================================ */
 
@@ -1614,7 +1571,8 @@ body.page-404{min-height:100svh}
 .pot-photo--brand{display:flex;align-items:center;justify-content:center;background:var(--board);position:relative}
 .pot-photo--brand::before{content:"";position:absolute;inset:10px;border:1px dashed var(--dash);pointer-events:none}
 .pot-photo--brand picture{display:contents}
-.pot-photo--brand img{width:52%;height:auto}
+/* specificity (0,2,1) > .pot-photo img (0,1,1); overrides width/height without relying on source order */
+.pot-photo.pot-photo--brand img{width:52%;height:auto}
 
 /* ============================================================
    2026-11-30 追加三十：頁尾快速導覽桌機改 2 欄、營業時間改對齊時刻表
@@ -1641,3 +1599,6 @@ footer.footer--deep .footer-hours dt{flex:1 1 auto;min-width:0;display:flex;alig
 footer.footer--deep .footer-hours dt::after{content:"";flex:1 1 auto;border-bottom:1px dashed var(--line);transform:translateY(-3px)}
 footer.footer--deep .footer-hours dd{flex:0 0 auto;margin:0;font-size:14px;line-height:1.8;font-weight:900;color:var(--on-red);font-variant-numeric:tabular-nums}
 footer.footer--deep .footer-hours .is-sat dd{color:var(--yellow)}
+@media(min-width:921px) and (max-width:1100px){
+  footer.footer--deep .footer-hours dt{font-size:13px}
+}

@@ -263,7 +263,7 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 - **按鈕**：靜態 4px → hover/focus 6px＋`translateY(-2px)` → active 2px＋`translateY(2px)`；`.main-btn` focus-visible 仍用 `--on-red` 內縮框（2026-11-24 移除水平位移）。
 - **導覽貼紙**：`.header nav a` 6px 圓角＋2px 透明框；非現行頁 hover = `--sand` 底＋墨棕框＋2px 陰影＋`translateY(-1px)`；`aria-current="page"` 桌機為 `--red` 底＋`--on-red` 字貼紙（≤920px 砂底紅字），非 inset 底線。
 - **區塊節奏**：`.section` 84px（≤680px 64px）、`.menu-section` 76px（≤680px 64px）；`.section.menu-page` 與 `.section.section-last` 例外以更高特異性保留。
-- **首頁 hero 徽章列**：`.hero-tag-lead`（`.hero-subbadge` 紅底 on-red 字 13px 900＋2px 框＋2px 陰影；`.hero-subtext` `--note` 字，2026-11-24 起無虛線底線）；`.hero-facts` 已於 2026-11-24 自 `index.html` 移除（樣式規則保留為死規則），改由首屏底部四格 `.hero-ribbon` 承接，見本檔末尾「2026-11-24 登記：首頁改海報式首屏」。
+- **首頁 hero 徽章列**：`.hero-tag-lead`（`.hero-subbadge` 紅底 on-red 字 13px 900＋2px 框＋2px 陰影；`.hero-subtext` `--note` 字，2026-11-24 起無虛線底線）；`.hero-facts` 已於 2026-11-24 自 `index.html` 移除，改由首屏底部四格 `.hero-ribbon` 承接；2026-12-01 #3 已將 `styles.css` 內全部 `.hero-facts` 規則與共用清單成員移除，`styles.css` 不再有 `.hero-facts` 規則，見本檔末尾「2026-11-24 登記：首頁改海報式首屏」與「2026-12-01 登記」。
 - **價標與價目列**：`.circle-label` 改 `--yellow` 底 `--deep` 字；`.board-row` 紙白卡（2px 框＋2px 陰影＋12px 14px 內距＋10px 下距），hover 裝置上 `translateY(-1px)`＋4px、active `translateY(1px)`＋2px（2026-11-24 改純垂直）；2026-11-24 補 6px 圓角（`--radius-sm`）與窄版 `flex-wrap` 韌性（`gap:2px 12px`、`span:first-child{min-width:0}`，寬螢幕因 `span:last-child{margin-left:auto}` 不換行）。
 - **鍋卡 hover**：`@media(hover:hover)` 下 `translateY(-3px)`＋6px；靜態無陰影。
 - **FAQ**：`.faq-item summary` 圓角 8px；`[open]` 時下緣歸零。
@@ -307,7 +307,7 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 - **吉祥物對外圖**（2026-11-14）：`index.html` `.about-image`（377×391）與 `guide.html` `.guide-lead`（188×195）同一張改用 `mascot-transparent.png`＋`mascot-transparent.webp`（377×391，webp 21,416B／png 131,872B），皆為 `<picture>`＋WebP `<source>`、PNG 作 `<img src>` fallback；`.about-image picture,.guide-lead picture{display:contents}` 沿用 hero 的做法，讓 `<img>` 繼續當版面盒，尺寸與間距不變。
 - **照片 fallback 的 `srcset`**（2026-11-14）：`index.html`／`pot.html`／`menu.html` 每張照片的 `<img>` 除 `src` 外再帶 `-800.jpg 800w`＋`-400.jpg 400w`，`<source>` 仍先給 WebP（首頁 hero 卡照片除外：單一 JPEG、無 `<source>`、無 `srcset`，見下節）。注意 `<img>` 未帶 `sizes`，`w` 描述子按預設 `sizes="100vw"` 換算，手機 DPR≥2 仍會選 800w，400w 主要只在 DPR 1 生效。
 - **文字卡 `.pot-photo--text`（pot.html）**（2026-11-14；**2026-11-30 起 pot.html 已無使用者，改由 `.pot-photo--brand` 接手，規則保留未刪**）：5 張無照片鍋物用 `--board` 底＋2px 墨棕邊＋4px 硬陰影，內縮 10px `--dash` 虛線框；中央單字 monogram 48–56px／900／`--deep`，整塊 `aria-hidden`，名稱由 `<h3>` 提供。足印同 `.pot-photo`（aspect-ratio 1440/1053、14px 下距），13 張有照片的卡不受影響。
-- **`.pot-photo--brand`（2026-11-30 登記）**：用途——4 個無實拍照鍋物改用吉祥物圖（`mascot-transparent.png`／`.webp`，377×391），取代原文字 monogram 卡；`.pot-photo--text` 自 `pot.html` 全面退場（規則保留未刪）。規格——沿用 `.pot-photo` 的 2px 墨棕邊＋4px 硬陰影＋`aspect-ratio:1440/1053`；`--board` 底、內縮 10px `--dash` 虛線框（與 `.pot-photo--text` 同語彙）；`picture{display:contents}` 讓 `<img>` 直接當 flex item、`img{width:52%}` 置中、`height:auto` 不被 cover 裁切。為何用 `display:contents`——`.pot-photo picture{width:100%;height:100%}`（`styles.css:405`）會讓 `<picture>` 撐滿卡片，`<img>` 只會靠左；沿用 `.hero-right picture`／`.about-image picture` 的既有做法。無新增色票、無漸層、無 `filter`、無模糊陰影；素食鍋不得配葷食照，此寫法符合紅線。
+- **`.pot-photo--brand`（2026-11-30 登記）**：用途——4 個無實拍照鍋物改用吉祥物圖（`mascot-transparent.png`／`.webp`，377×391），取代原文字 monogram 卡；`.pot-photo--text` 自 `pot.html` 全面退場（規則保留未刪）。規格——沿用 `.pot-photo` 的 2px 墨棕邊＋4px 硬陰影＋`aspect-ratio:1440/1053`；`--board` 底、內縮 10px `--dash` 虛線框（與 `.pot-photo--text` 同語彙）；`picture{display:contents}` 讓 `<img>` 直接當 flex item、`.pot-photo.pot-photo--brand img{width:52%;height:auto}` 置中、不被 cover 裁切（2026-12-01 #2 提高特異性 (0,2,1) > `.pot-photo img` (0,1,1)，不靠載入順序；`.pot-photo--brand` 本身與 `.nav-sub` 不動）。為何用 `display:contents`——`.pot-photo picture{width:100%;height:100%}`（`styles.css:405`）會讓 `<picture>` 撐滿卡片，`<img>` 只會靠左；沿用 `.hero-right picture`／`.about-image picture` 的既有做法。無新增色票、無漸層、無 `filter`、無模糊陰影；素食鍋不得配葷食照，此寫法符合紅線。
 - **超值海鮮拼盤格** `.platter-grid`／`.platter-item`（menu.html）：桌機 4 欄 → 920px 以下 2 欄；格項紙白底、2px 邊＋2px 硬陰影、內距 8px；figcaption 14px，`<b>` 為深紅 var(--deep) 字重 900。
 - **內文 inline 連結**（`.ink-link`）：鍋湯深紅字＋900 字重，紅色 `text-decoration` 下劃線（thickness 2px、offset 6px）貼著字形畫；跨行時 `box-decoration-break:clone` 讓每行片段各自完整呈現 3px 水平內距與下劃線（內距對稱抵消 margin，不影響字位）；行內連結屬 WCAG 2.5.8 inline 例外，不強求 44px 觸控目標（2026-11-13 移除 padding-block:14px——hover 底色曾遮蓋上下行）。**無 hover 底色**（2026-11-13，附註性質；亮黃紙底 hover 僅保留給 `a.board-row`、`.menu-shortcut a`、`.faq-item summary` 等區塊連結）；下劃線＋紅字為連結訊號，鍵盤由全域 `a:focus-visible` 3px 紅框負責。電話在首頁資訊卡為純文字，不做 tel: 連結（2026-11-12）。
 
@@ -331,7 +331,7 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 
 #### hero 事實帶 `.hero-facts`（2026-11-18 登記；2026-11-24 除役）
 
-**2026-11-24 除役**：`index.html` 已無 `.hero-facts` 元素，內容改由首屏底部 `.hero-ribbon` 承接；本節保留作歷史紀錄，`styles.css` 內相關規則已於 `:858` 標記為死規則。
+**2026-11-24 除役**：`index.html` 已無 `.hero-facts` 元素，內容改由首屏底部 `.hero-ribbon` 承接；本節保留作歷史紀錄；2026-12-01 #3 已將 `styles.css` 內全部 `.hero-facts` 規則（含共用清單成員）移除，不再有死規則殘留，HTML 仍無 `.hero-facts` 元素。
 
 首頁 hero 左欄自 2026-11-18 起，把三個 `<li>`（素食三款／不用訂位／店旁公共停車場，步行約 1 分鐘）從**三個獨立 chip** 收斂成**單條紙白事實帶**——HTML 結構不動（`<ul class="hero-facts">` ＋ 三個 `<li>`、順序不變），改的是 CSS 呈現。
 
@@ -351,24 +351,24 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 - **檔案**：`assets/paper-grain.png`，96×96、32bpp ARGB PNG（colortype 6、8-bit）、4,827 bytes；alpha max=10、avg≈2.23，色相為墨水色 `#382620`（＝`--ink`）。文件規範 alpha 上限 **12**（現值 max=10）；以 96px 磚平鋪（`background-size:96px 96px;background-repeat:repeat`）。
 - **非顏色、非漸層**：低透明位圖 texture，不是 CSS 漸層、不是色票、不是陰影；不入 `colors:` 與「YAML ↔ :root 命名對照」，配色決策不引用它。
 - **token**：`:root{--paper-grain:url("assets/paper-grain.png")}`——**非顏色 token**（見 Colors／Named Rules「The Paper-Grain Token Rule」）。
-- **適用表面（實際 5 個；選擇器仍列 6 個）**：`.header`、`.hero-photo`、`.pot-item`、`.menu-board`、`.contact`。`.hero-facts` 的 `background-image` 規則（`styles.css:888`）與 `:895`／`:898` 的強制色彩／高對比重置清單仍保留，但該元素已於 2026-11-24 自 HTML 移除；只疊 `background-image`＋`background-size`／`background-repeat`，不改原本的背景色、邊框與陰影。`body` 於 2026-11-23 追加八改 `background-image:none`、`.hero` 改點陣底紋（見下節），兩者不再套 `--paper-grain`。
-- **無障礙**：`forced-colors: active` 與 `prefers-contrast: more` 下，上述 6 個選擇器一律 `background-image:none`。
+- **適用表面（實際 5 個；選擇器 5 個）**：`.header`、`.hero-photo`、`.pot-item`、`.menu-board`、`.contact`。`.hero-facts` 已於 2026-11-24 自 HTML 移除，2026-12-01 #3 其 CSS 規則與共用清單成員亦全數移除，不在此列；只疊 `background-image`＋`background-size`／`background-repeat`，不改原本的背景色、邊框與陰影。`body` 於 2026-11-23 追加八改 `background-image:none`、`.hero` 改點陣底紋（見下節），兩者不再套 `--paper-grain`。
+- **無障礙**：`forced-colors: active` 與 `prefers-contrast: more` 下，上述 5 個選擇器一律 `background-image:none`。
 - **對比不變**：`--ink`/`--paper` 14.08:1（`--ink`/`--cream` 13.27:1，見 AGENTS.md 無障礙實測）；紋理即使以 alpha 上限（10/255）均勻覆蓋，最差擾動後仍 >12.8:1（實測約 13.14:1），遠高於 WCAG 2.2 AA 文字 4.5:1 下限。
 - **調整強度只改圖檔**：要調紋理強度就改 `paper-grain.png` 的 alpha（上限 12），不改版面 CSS；顏相、尺寸、`repeat` 方式都不在調整範圍。
 - **commit 前先實機檢視**：紋理是否搶過照片與邊框、投影／印刷下是否顯髒，都要在 commit 前用瀏覽器實測一輪；不滿意就改圖檔，不改版面。
 
 ### `.hero` 專用做舊紙紋 `hero-cover`（2026-11-19 登記，**2026-11-24 停用，資產保留**）
 
-> 2026-11-24 起 `.hero` 改用點陣底紋（見下節）；本節與 `hero-fiber` 的 CSS 宣告（`styles.css:945`）仍存在但被追加八（`styles.css:1137`）覆蓋，資產保留、不再載入。
+> 2026-11-24 起 `.hero` 改用點陣底紋（見下節）；本節與 `hero-fiber` 的兩層 `.hero` CSS 宣告原先被追加八覆蓋不生效，**2026-12-01 #4 已自 `styles.css` 移除**（不再有 `hero-cover`／`hero-fiber` CSS），資產保留、不再載入。
 
 2026-11-19 使用者裁示：**只把 `.hero`（米沙色頁首背景）的紙紋換成滿版單張覆蓋 `assets/hero-cover.webp`**（取代 2026-11-19 上午登記的專用磁磚方案）；其餘 7 處紙紋與 The Density Budget Rule「僅此五類」維持不動。
 
 - **檔案**：`assets/hero-cover.webp`，1600×600、INK alpha max≈60／avg≈25／std≈13、16 階量化、~80KB WebP（含 alpha）。文件規範：`.hero` 專用 alpha 上限 **60**；**非磁磚、不平鋪**（滿版單張覆蓋）。
 - **來源與授權**：Meshy AI CC0（free texture library，<https://www.meshy.ai/textures>；LICENSE.txt），取 `stained-old-parchment_1k_displacement.jpg` 後製——裁切 box=(0,0)–(1024,384)（全寬 8:3 橫幅）、縮放 1600×600、INK alpha。（2026-11-19 加強二版：percentile stretch p2=3/p98=247＋unsharp 1.2px/60% threshold 1，INNK alpha 對比曲線 raise、16 階量化；實測 avg≈25.1 std≈12.8 ~80KB）**非自生成材質**；CC0 可自由使用、修改、再分發，無需署名。
-- **使用**：**僅 `.hero`**，`background-size:cover;background-repeat:no-repeat;background-position:center 45%`；**滿版單張覆蓋、非磁磚、不平鋪**。其餘 7 處紙紋仍套 96px `--paper-grain`（≤12），Density Budget 不變。經 `styles.css` 追加八覆蓋 `.hero` 的 `background-image`／`background-size`／`background-repeat`／`background-position`；當時由 styles.css 追加九改為**兩層疊加（纖維在上、cover 在下）**，已於 2026-11-24 停用。`body`、`.header`、`.hero-photo`、`.hero-facts`、`.pot-item`、`.menu-board`、`.contact` 的 `--paper-grain` 不變。
+- **使用**：**僅 `.hero`**，`background-size:cover;background-repeat:no-repeat;background-position:center 45%`；**滿版單張覆蓋、非磁磚、不平鋪**。其餘 7 處紙紋仍套 96px `--paper-grain`（≤12），Density Budget 不變。經 `styles.css` 追加八覆蓋 `.hero` 的 `background-image`／`background-size`／`background-repeat`／`background-position`；當時由 styles.css 追加九改為**兩層疊加（纖維在上、cover 在下）**，已於 2026-11-24 停用。`body`、`.header`、`.hero-photo`、`.pot-item`、`.menu-board`、`.contact` 的 `--paper-grain` 不變（`.hero-facts` 已於 2026-12-01 #3 全數移除、不在此列）。
 - **token**：不新增 token；`:root` 的 `--paper-grain` 維持指向 `assets/paper-grain.png`，覆蓋只發生在 `.hero` 的 `background-image`，不動 token 與其他選擇器。
-- **無障礙**：`forced-colors: active` 與 `prefers-contrast: more` 下，`.hero` 一律 `background-image:none`（追加八 media，與 `--paper-grain` 8 選擇器規則一致）。
-- **豁免範圍**：`.hero` 專用 alpha 上限 **60**（非磁磚版；比照前次 56 版豁免，限 `.hero`）；`body`／`.header`／`.hero-photo`／`.hero-facts`／`.pot-item`／`.menu-board`／`.contact` 的 `--paper-grain` 一律 ≤12；Density Budget「僅此五類」不動，本節不因此放寬通用上限。
+- **無障礙**：`forced-colors: active` 與 `prefers-contrast: more` 下，`.hero` 一律 `background-image:none`（追加八 media，與 `--paper-grain` 選擇器規則一致）。
+- **豁免範圍**：`.hero` 專用 alpha 上限 **60**（非磁磚版；比照前次 56 版豁免，限 `.hero`）；`body`／`.header`／`.hero-photo`／`.pot-item`／`.menu-board`／`.contact` 的 `--paper-grain` 一律 ≤12；Density Budget「僅此五類」不動，本節不因此放寬通用上限（`.hero-facts` 已於 2026-12-01 #3 全數移除、不在此列）。
 - **調整強度只改圖檔**：要調 `.hero` 紋理強度就改 `hero-cover.webp` 的 alpha（上限 60），不改版面 CSS、不必改其他 7 處、不動 Density Budget；不動 `--paper-grain`。
 - **刪除記錄**：舊 96×96 `hero-grain.png`（max 12→56 曾登記）於 2026-11-19 刪除，未曾 commit。
 - **Density Budget**：分類維持「紙紋（整站紙面）」同一類，**不增加手工元素類別**；「僅此五類」維持不動，本登記不另計、不放寬上限。
@@ -376,12 +376,12 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 
 ### `.hero` 顆粒層 `hero-fiber`（2026-11-19 登記，**2026-11-24 停用，資產保留**）
 
-> 同 `hero-cover`：2026-11-24 起不再載入，CSS 宣告雖在但被點紋覆蓋；檔案保留。
+> 同 `hero-cover`：2026-11-24 起不再載入；**2026-12-01 #4 已自 `styles.css` 移除兩層 `.hero` CSS 宣告**（不再有 `hero-fiber` CSS），檔案保留。
 
 - **檔案**：`hero-fiber.png`、384×384、**13,134 bytes**、**palette PNG (P) + tRNS（每索引 alpha，等效 per-pixel alpha）**、ink `#382620`、alpha max **22**、levels **{0,8,14,18,22}**、alpha>0 **25.00%**、來源 `assets/stained-old-parchment-pbr-1k/stained-old-parchment_1k_color.jpg`（CC0，見 `LICENSE.txt`）後製、**無接縫比值 1.023**（wrap adjacency/內部比值 ≤1.2）、**mean|hp| 全圖 0.829／內部 256×256 0.804**（blur1.0）。
 - **製法概述**：灰階化高頻反差映射到 {8,14,18,22}，wrap-around 雙軸位移＋餘弦交叉淡化使可平鋪，量化為 4 個非零等級。CSS 顯示尺寸 192×192 repeat。
-- **使用方式**：**僅 `.hero`**，疊在 `hero-cover.webp` 之上。經 `styles.css` 追加九：`.hero` 使用兩層 `background-image` `url("assets/hero-fiber.png"), url("assets/hero-cover.webp")`，`background-size` `192px 192px, cover`，`background-repeat` `repeat, no-repeat`，`background-position` `0 0, center 45%`（纖維層在上、cover 在下）。`forced-colors: active` 與 `prefers-contrast: more` 下，`.hero` 一律 `background-image: none`。
-- **設計規範**：alpha 上限 **24**（本檔 max 22），不新增 token（仍以 `.hero` 覆蓋 `background-image` 為準）；不改其他 7 處 `--paper-grain`（`body`／`.header`／`.hero-photo`／`.hero-facts`／`.pot-item`／`.menu-board`／`.contact` 仍 ≤12）。**Density Budget**：維持「紙紋（整站紙面）」同一類，**不新增手工元素類別**；此為 `.hero` 的第二層紙紋例外（與 `hero-cover` 並列），「僅此五類」不因此改動。
+- **使用方式**：**僅 `.hero`**，疊在 `hero-cover.webp` 之上。經 `styles.css` 追加九：`.hero` 使用兩層 `background-image` `url("assets/hero-fiber.png"), url("assets/hero-cover.webp")`，`background-size` `192px 192px, cover`，`background-repeat` `repeat, no-repeat`，`background-position` `0 0, center 45%`（纖維層在上、cover 在下）。`forced-colors: active` 與 `prefers-contrast: more` 下，`.hero` 一律 `background-image: none`。**2026-12-01 #4 已移除此兩層 CSS（含相鄰 `forced-colors`／`prefers-contrast` `.hero{background-image:none}`）**；以上保留原 2026-11-19 登記歷史；`.hero` 現為點陣底紋（見下節），資產 `assets/hero-fiber.png` 保留、不再載入。
+- **設計規範**：alpha 上限 **24**（本檔 max 22），不新增 token（仍以 `.hero` 覆蓋 `background-image` 為準）；不改其他 7 處 `--paper-grain`（`body`／`.header`／`.hero-photo`／`.pot-item`／`.menu-board`／`.contact` 仍 ≤12；`.hero-facts` 已於 2026-12-01 #3 全數移除、不在此列）。**Density Budget**：維持「紙紋（整站紙面）」同一類，**不新增手工元素類別**；此為 `.hero` 的第二層紙紋例外（與 `hero-cover` 並列），「僅此五類」不因此改動。
 - **備註**：`hero-fiber.png` 不屬於 `--paper-grain` token，僅 `.hero` 使用；若要調整強度請改圖檔 alpha（≤24）或調整層級，不改其他 7 處與 Density Budget 通用上限。
 
 ### `.hero` 點陣底紋（2026-11-24 生效，取代 hero-cover／hero-fiber）
@@ -392,7 +392,7 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 - **不是色彩漸層**：`radial-gradient` 在此只畫 1px 圓點、22px 磚距，視覺是點陣紙面；`color-mix` 取樣既有 `--ink` 13%，不新增色票、不改 `:root`。
 - **無障礙**：`forced-colors: active` 與 `prefers-contrast: more` 下 `.hero{background-image:none}`；後者由 2026-11-24 追加二十一補在點紋之後（原 `prefers-contrast` 規則被點紋覆蓋）。
 - **Density Budget**：點陣底紋歸入「紙紋（整站紙面）」同一類，五類不變，不新增手工元素類別。
-- **HTML／token**：不改 HTML、不新增 token；`--paper-grain` 仍只給其餘 6 個表面。
+- **HTML／token**：不改 HTML、不新增 token；`--paper-grain` 仍只給其餘 5 個表面（`.header`／`.hero-photo`／`.pot-item`／`.menu-board`／`.contact`；`.hero-facts` 已於 2026-12-01 #3 全數移除、不在此列）。
 
 ### The Density Budget Rule（視覺密度預算，2026-11-18 登記）
 
@@ -494,3 +494,36 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 - **`.footer-hours`（新元件類別，只存在於深色頁尾）**：`<dl>` 內三個 `<div>`，每列 `display:flex;align-items:baseline;gap:8px`——`dt` 固定寬（`flex:0 0 auto`，`--sand` 14px）、`dt::after` 是 `flex:1 1 auto` 的 `border-bottom:1px dashed var(--line)` 引導線（`translateY(-3px)` 對齊基線）、`dd` 右對齊（`flex:0 0 auto`，`--on-red` 14px／900／`font-variant-numeric:tabular-nums`）。`--line` 只作虛線、不作文字色；三行時間右緣成一直線。
 - **週六標記**：`.footer-hours .is-sat dd{color:var(--yellow)}`——`--yellow` 是深色頁尾既有可用色（與 `.footer-heading`／`.footer-phone` 同），用來標記「唯一中午開鍋」。`--note` 仍不得用於深底。
 - **內容搬移**：「（全日供餐）」原本夾在週六時間前、把三行時間推歪，改為下方 `.footer-muted` 一行「週六全日供餐・唯一中午開鍋」；時間字串 `17:00–21:30`／`11:00–21:30` 一字未改，「用餐 90 分鐘・免訂位・現場候位」保留。404 是簡化頁尾（無營業時間欄），只改 nav。
+
+## 2026-12-01 登記：#1-#4 頁尾窄欄／特異性／.hero-facts 除役／.hero 兩層除役
+
+本輪四項（#1-#4）只動 `styles.css`，**不動任何 HTML／`script.js`／`PRODUCT.md`／`sitemap.xml`／assets**；本登記只記錄現狀，**append-only**（不重排、不刪歷史；既有 `2026-11-24` 各登記與 `.hero-cover`／`hero-fiber`／`.hero-facts` 歷史登記保留）。**不新增色票（no new hex）、不新增 token、不新增字串、不新增 npm、不新增斷點**（斷點仍只 1100／920／680px，`min-width:921px` 為 920 斷點的 ≥ 側寫法、非新斷點）。`sitemap.xml` **未 bump** `lastmod`（本輪僅 CSS／文件，不改內容；此處不虛構已改內容）。**`.nav-sub` 不動**；**`.pot-photo--brand` 本身不動**；**`.hero-photo__price` 不清理**（元素已自 `index.html` 移除、其 CSS 舊規則仍在 `styles.css`，不在本輪範圍）；**`.hero-facts` 無 HTML**（2026-11-24 已自 `index.html` 移除、本輪不補回）；**`forced-colors: active`／`prefers-contrast: more`／no-JS／paper-grain／`.hero` 点紋保留**；**no CDP、不做 rendered-diff 聲明、no test**（未做瀏覽器渲染比對或自動化測試，僅靜態核對；`grep hero-facts` `styles.css` 無 match）。
+
+### #1 頁尾窄欄 `.footer-hours dt`（`@media(min-width:921px) and (max-width:1100px)`）
+- `styles.css` 檔尾追加：`@media(min-width:921px) and (max-width:1100px){ footer.footer--deep .footer-hours dt{font-size:13px} }`。
+- `.footer-hours dt` 基準 **14px** 不變；窄桌機 **921–1100px 收為 13px**；`footer.footer--deep` 限定不外溢。
+- 不變：**字串 `平日（一至五）` 不變**（no string change）；`dd` 不變（`flex:0 0 auto;margin:0;font-size:14px;line-height:1.8;font-weight:900;color:var(--on-red);font-variant-numeric:tabular-nums`，`.is-sat dd{color:var(--yellow)}`）；`gap` 不變（`.footer-hours` `gap:2px`、`dt`/`dt::after` `gap:8px`）；`--line` 不變（`dt::after` `border-bottom:1px dashed var(--line)`，`--line` 只作虛線不作文字色）；`white-space` 不變（`dt` `white-space:nowrap`）；`dt::after` 引導線不變；`forced-colors` 既有 `.hero-ribbon` 等不影響。
+- 不新增斷點、不新增色票；**`.nav-sub` 與頁尾 `.nav-sub` 處理不動**；`.hero-ribbon` 不是 `.hero-facts`。
+
+### #2 `.pot-photo--brand img` 特異性
+- `.pot-photo--brand img` → **`.pot-photo.pot-photo--brand img`**（保留其餘宣告）；特異性 **(0,2,1) > `.pot-photo img` (0,1,1)**；`width:52%;height:auto` 不變；覆寫 `.pot-photo img` 的 `width/height` **不依賴載入順序（no order reliance）**；**不加 `object-fit`**。
+- `.pot-photo--brand picture{display:contents}` 不受影響；**`.pot-photo--brand` 本身不動**（`.pot-photo--brand` `display:flex;align-items:center;justify-content:center;background:var(--board);position:relative`、`::before` 內縮 `--dash` 虛線框、**仍為 `styles.css` 檔尾追加二十九**；此次只改 `.pot-photo.pot-photo--brand img` 檔尾登記）；**`.nav-sub` 不動**。
+
+### #3 `.hero-facts` 全數除役
+- 移除 `styles.css` 內全部 `.hero-facts` 規則與 `.hero-facts` 在共用清單中的成員：原 `:25-27` 基礎、`:218-219` ≤680px、原 `:863-873` 事實帶（含 ≤680px 雙欄）、`2026-11-23 追加九` 921–1100px `.hero-facts` 兩欄、`2026-11-24 追加二十四` `.hero-facts li` reflow／`max-width`、`:858` 除役註解、`.pot-item,…,.hero-facts{border-radius}` 成員、paper-grain `.hero-facts` 成員、`forced-colors`／`prefers-contrast` `.hero-facts` 成員、註解引用。
+- **`styles.css` 不再有任何 `.hero-facts`**（no rule、no shared-list member、no empty `@media`、no comment 殘留需求）；**no HTML change**（`.hero-facts` 本就無 HTML；不補回）；hero 改由**`.hero-ribbon`**承接（`.hero-ribbon` 不是 `.hero-facts`，`.hero-ribbon` 不受影響）。
+- paper-grain 實際表面**不變**，只是**移除原本就不存在的 `.hero-facts`**：5 個表面 `.header`／`.hero-photo`／`.pot-item`／`.menu-board`／`.contact`；`body` 與 `.hero` 不套 `--paper-grain`（`body{background-image:none}`、`.hero` 點紋；`.hero` 原 `:868` `--paper-grain` 被點紋覆蓋）；**`.hero-photo__price` 不清理**；`.hero-photo__price` 退役紀錄不刪。
+- `forced-colors`／`prefers-contrast` `background-image:none` 清單不變（去掉 `.hero-facts`）；`.hero-facts` 歷史登記（2026-11-18／2026-11-24 等）**保留作歷史，不刪**；僅修正「CSS 舊規則留待除役」「死規則」等已不實述語。
+
+### #4 `.hero` 兩層（`hero-fiber`＋`hero-cover`）除役；`.hero` 點紋保留
+- 移除 `2026-11-19 追加九` 的 `.hero{background-image:url("assets/hero-fiber.png"),url("assets/hero-cover.webp");background-size:192px 192px,cover;background-repeat:repeat,no-repeat;background-position:0 0,center 45%}`；**不再有 `hero-fiber`／`hero-cover` CSS**；CSS 宣告已移除（非「CSS 宣告雖在但被覆蓋」）；**`assets/hero-fiber.png` 與 `assets/hero-cover.webp` 資產保留、不再載入**；`.hero-cover`／`hero-fiber` 歷史登記保留、`2026-11-24 停用，資產保留` 段落保留。
+- 同時移除相鄰的 `@media (forced-colors: active){.hero{background-image:none}}` 與 `@media (prefers-contrast: more){.hero{background-image:none}}`（`2026-11-19 追加九` 內）；`.hero` 在 `forced-colors`／`prefers-contrast` 下仍 `background-image:none`——由 `2026-11-23 追加十一`（`@media(forced-colors:active)`）與 `2026-11-24 追加二十一`（`@media(prefers-contrast:more)`）的 `.hero{background-image:none}` 負責，**不丟 `forced-colors`／`prefers-contrast`**；紙紋重置 `body,.header,.hero,.hero-photo,.pot-item,.menu-board,.contact` 不變（去掉 `.hero-facts`）；**no-JS 不受影響**。
+- **現用 `.hero` 點紋保留**：`.hero{background-color:var(--sand);background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 1px,transparent 1px);background-size:22px 22px}`（`2026-11-23 追加八`／`2026-11-24` 點紋；1px 圓點、22px 磚距、`color-mix(in srgb,var(--ink) 13%,transparent)`、**不是色彩漸層、不新增色票、不改 `:root` token**；`.hero` `background-color` 不動；`.hero` `background-image:none` under `forced-colors`／`prefers-contrast` 不動）；`.hero` paper-grain `2026-11-18 追加三` 被點紋覆蓋不變；**paper-grain 不因移除兩層改變**。
+- **`.hero` `min-height` 歷史全保留、不重新編號**：`2026-11-23 追加七` `.hero{min-height:calc(100vh - var(--header-h))}` → `.hero{min-height:calc(100svh - var(--header-h) - 2px);display:flex;flex-direction:column;justify-content:center}`；`2026-11-23 追加八` **`.hero{min-height:clamp(600px,calc(100svh - var(--header-h) - 2px),860px);display:flex;flex-direction:column;justify-content:center}`**（**`.hero` `:1141` clamp 歷史保留、未刪**；註解「此 clamp 已被檔尾同特異度覆蓋、實際不生效，保留僅為歷史紀錄」）；`2026-11-24 追加二十七` `.hero{min-height:calc(100svh - var(--header-h) - 2px);justify-content:flex-start}` + `.hero-content{flex:1 0 auto}`；≤920px `.hero{min-height:auto}`；**860px 上限 `2026-11-24` 已除役**（`.hero` 無上限 `min-height:calc(100svh - var(--header-h) - 2px)`）；本輪 #4 **不動 `.hero` `min-height`**；`.hero-content` 撐底、底部 `.hero-ribbon` 不動。
+- 不新增色票／token／斷點／字串；**`.hero-facts` 仍無 CSS、無 HTML**；**`.hero-photo__price` 不清理**；`.nav-sub` 不動；`.pot-photo--brand` 不動；**no CDP、no rendered-diff claim、no test**。
+
+### 本輪不變與驗證界線
+- `.hero-facts` 的 `--paper-grain` 清單**本來就不含 `.hero-facts`**；移除後清單不變。**`.hero-ribbon` 不是 `.hero-facts`**；首頁價格／營業事實不改（`PRODUCT.md` 不動）。
+- **`.hero` 原 clamp `styles.css:1141` 歷史保留**；`.hero` `styles.css:945`／`:1137` 兩層 `hero-fiber`＋`hero-cover` 死規則記述**已因 CSS 移除而改為「CSS 宣告已移除、資產保留、不再載入」**（styles.css 內行號隨移除位移、不重新編號）。
+- `.hero-facts` 歷史不刪；僅修正與 `styles.css` 現況衝突的「舊規則留待除役／仍保留／死規則」述語；`.hero-photo__price` 退役紀錄、`.pot-photo--text`、`.hero-cover`、`hero-fiber` 等**其他未清理技術債不動**。
+- 本輪**no CDP、no rendered-diff claim、no test**；`styles.css` 行號不重新編號；`sitemap.xml` 未 bump；不 commit、不 push。
