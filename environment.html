@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>店內環境與自助吧｜鍋序火鍋｜嘉義民雄</title>
+
+    <meta name="description" content="鍋序火鍋提供舒適的用餐環境，內用享有飲料、水果、布丁、小美冰淇淋、地瓜片、王子麵及白飯無限供應。">
+
+    <link rel="canonical" href="https://guoxuhotpot.github.io/guoxu-hotpot/environment.html">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            background-color: #f8f4e9;
+            color: #3d2b24;
+            line-height: 1.8;
+        }
+
+        /* 導覽列 */
+        header {
+            background-color: #752b25;
+            padding: 20px 5%;
+            color: white;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .brand {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #f3ce80;
+        }
+
+        /* 頁面主標題 */
+        .hero {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .eyebrow {
+            color: #a78b61;
+            font-size: 14px;
+            letter-spacing: 5px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #752b25;
+            font-size: clamp(32px, 5vw, 46px);
+            margin: 12px 0;
+            letter-spacing: 5px;
+        }
+
+        .hero p {
+            color: #766559;
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 24px 70px;
+        }
+
+        /* 店內環境照片 */
+        .environment-photo {
+            width: 100%;
+            min-height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            background-color: #e9dfce;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .environment-photo img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 7;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            color: #96836c;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .photo-placeholder span {
+            display: block;
+            font-size: 36px;
+        }
+
+        /* 自助吧標題 */
+        .section-heading {
+            text-align: center;
+            margin: 75px auto 35px;
+            max-width: 850px;
+        }
+
+        .section-heading h2 {
+            color: #752b25;
+            font-size: 34px;
+            margin: 10px 0 20px;
+            letter-spacing: 3px;
+        }
+
+        .section-heading p {
+            color: #766559;
+            font-size: 17px;
+            line-height: 2;
+        }
+
+        .section-line {
+            width: 55px;
+            height: 3px;
+            background: #c9a363;
+            margin: 20px auto;
+        }
+
+        /* 自助吧卡片 */
+        .buffet-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .buffet-card {
+            background-color: #fffdf7;
+            border: 1px solid #cbbdaa;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .buffet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(70, 40, 20, 0.1);
+        }
+
+        .card-image {
+            aspect-ratio: 4 / 3;
+            background-color: #e9dfce;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        .card-number {
+            color: #a78b61;
+            font-size: 13px;
+            letter-spacing: 3px;
+        }
+
+        .card-content h3 {
+            color: #752b25;
+            font-size: 25px;
+            margin: 8px 0;
+        }
+
+        .card-content p {
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            display: inline-block;
+            color: #752b25;
+            background-color: #f1e6ce;
+            border-radius: 5px;
+            padding: 3px 12px;
+            font-size: 13px;
+        }
+
+        /* 底部行動按鈕 */
+        .cta {
+            text-align: center;
+            margin-top: 65px;
+            padding: 45px 20px;
+            background-color: #eee5d4;
+            border-radius: 12px;
+        }
+
+        .cta h2 {
+            color: #752b25;
+            margin-top: 0;
+        }
+
+        .button {
+            display: inline-block;
+            background: #752b25;
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            margin: 8px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .button:hover {
+            background: #963e32;
+        }
+
+        footer {
+            background-color: #752b25;
+            color: #f8f4e9;
+            text-align: center;
+            padding: 30px 20px;
+            letter-spacing: 2px;
+        }
+
+        /* 手機與平板版 */
+        @media (max-width: 900px) {
+            .buffet-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px 18px;
+            }
+
+            .buffet-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 40px;
+            }
+
+            .environment-photo {
+                min-height: 220px;
+            }
+
+            .section-heading h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 網站導覽列 -->
+    <header>
+        <div class="navbar">
+            <a class="brand" href="index.html">鍋序火鍋</a>
+
+            <nav aria-label="主要導覽">
+                <a href="index.html">首頁</a>
+                <a href="menu.html">菜單</a>
+                <a href="pot.html">鍋品介紹</a>
+                <a href="environment.html" class="active" aria-current="page">店內環境</a>
+                <a href="guide.html">吃鍋指南</a>
+                <a href="visit.html">怎麼來</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 店內環境標題 -->
+        <section class="hero">
+            <div class="eyebrow">OUR RESTAURANT</div>
+            <h1>店內環境</h1>
+            <p>一鍋好滋味，一段自在的用餐時光。</p>
+        </section>
+
+        <div class="container">
+
+            <!-- 店內環境照片：之後替換 -->
+            <section class="environment-photo">
+                <div class="photo-placeholder">
+                    <span>＋</span>
+                    店內環境照片
+                </div>
+            </section>
+
+            <!-- 自助吧介紹 -->
+            <section>
+
+                <div class="section-heading">
+                    <div class="eyebrow">SELF-SERVICE BAR</div>
+                    <h2>自助吧・無限享用</h2>
+                    <div class="section-line"></div>
+
+                    <p>
+                        不只是一鍋美味，更是一場豐富的味蕾饗宴！
+                        鍋序火鍋提供多樣飲品、清爽水果、
+                        經典點心與冰淇淋，內用自助吧無限享用，
+                        為每一次用餐增添滿滿幸福感。
+                    </p>
+                </div>
+
+                <div class="buffet-grid">
+
+                    <!-- 飲料 -->
+                    <article class="buffet-card">
+                        <div class="card-image">
+                            <div class="photo-placeholder">飲料照片</div>
+                        </div>
+
+                        <div class="card-content">
+                            <span class="card-number">01 / BEVERAGES</span>
+                            <h3>飲料</h3>
+                            <p>
+                                清涼飲品與香醇咖啡自由取用，
+                                為熱騰騰的鍋物增添清爽滋味。
+                            </p>
+                            <span class="tag">無限享用</span>
+                        </div>
+                    </article>
+
+                    <!-- 水果 -->
+                    <article class="buffet-card">
+                        <div class="card-image">
+                            <div class="photo-placeholder">水果照片</div>
+                        </div>
+
+                        <div class="card-content">
+                            <span class="card-number">02 / FRUIT</span>
+                            <h3>水果</h3>
+                            <p>
+                                清甜爽口的水果，為豐盛的火鍋饗宴
+                                帶來清新的味覺享受。
+                            </p>
+                            <span class="tag">無限享用</span>
+                        </div>
+                    </article>
+
+                    <!-- 布丁 -->
+                    <article class="buffet-card">
+                        <div class="card-image">
+                            <div class="photo-placeholder">布丁照片</div>
+                        </div>
+
+                        <div class="card-content">
+                            <span class="card-number">03 / PUDDING</span>
+                            <h3>布丁</h3>
+                            <p>
+                                細緻滑嫩的口感，搭配香甜滋味，
+                                為餐後時光增添一點甜蜜。
+                            </p>
+                            <span class="tag">無限享用</span>
+                        </div>
+                    </article>
+
+                    <!-- 小美冰淇淋 -->
+                    <article class="buffet-card">
+                        <div class="card-image">
+                            <div class="photo-placeholder">冰淇淋照片</div>
+                        </div>
+
+                        <div class="card-content">
+                            <span class="card-number">04 / ICE CREAM</span>
+                            <h3>小美冰淇淋</h3>
+                            <p>
+                                經典不敗的童年滋味，香濃冰涼、
+                                綿密順口，為火鍋饗宴畫下甜美句點。
+                            </p>
+                            <span class="tag">無限享用</span>
+                        </div>
+                    </article>
+
+                    <!-- 地瓜片 -->
+                    <article class="buffet-card">
+                        <div class="card-image">
+                            <div class="photo-placeholder">地瓜片照片</div>
+                        </div>
+
+                        <div class="card-content">
+                            <span class="card-number">05 / SNACKS</span>
+                            <h3>地瓜片</h3>
+                            <p>
+                                金黃酥脆的地瓜片，保留地瓜的自然香甜，
+                                每一口都是令人回味的懷舊滋味。
+                            </p>
+                            <span class="tag">無限享用</span>
+                        </div>
+                    </article>
+
+                    <!-- 王子麵與白飯 -->
+                    <article class="buffet-card">
+                        <div class="card-image">
+                            <div class="photo-placeholder">王子麵與白飯照片</div>
+                        </div>
+
+                        <div class="card-content">
+                            <span class="card-number">06 / RICE &amp; NOODLES</span>
+                            <h3>王子麵＆白飯</h3>
+                            <p>
+                                香Ｑ王子麵與熱騰騰的白飯無限供應，
+                                搭配各式特色鍋物，讓你吃得滿足又盡興。
+                            </p>
+                            <span class="tag">無限享用</span>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- 行動呼籲 -->
+            <section class="cta">
+                <h2>今天，來鍋序好好吃一鍋！</h2>
+                <p>豐富鍋物搭配自助吧，享受滿滿的用餐幸福感。</p>
+
+                <a href="menu.html" class="button">查看菜單</a>
+                <a href="visit.html" class="button">前往鍋序</a>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>鍋序火鍋 GUO XU HOT POT</p>
+        <small>好鍋上桌，美味有序</small>
+    </footer>
+
+</body>
+</html>
