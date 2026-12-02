@@ -73,9 +73,11 @@
         }
 
         .environment-photo img {
+            display: block;
             width: 100%;
-            aspect-ratio: 16 / 7;
-            object-fit: cover;
+            height: auto;
+            aspect-ratio: auto;
+            object-fit: contain;
         }
 
         /* 照片預留區 */
@@ -314,6 +316,7 @@
                 <a href="#staple">主食供應</a>
             </nav>
 
+            
             <!-- 店內環境 -->
             <section class="menu-block" id="interior">
 
@@ -322,8 +325,25 @@
                         <span class="small-label">用餐空間</span>
                         <h2>店內環境</h2>
                     </div>
-                    <p>享受自在的用餐時光。</p>
                 </div>
+
+                <p class="environment-intro">
+                    享受自在的用餐時光。
+                </p>
+                <figure class="environment-photo">
+                    <img
+                        src="assets/guoxu-hotpot-spacious-seating-800.jpg"
+                        srcset="
+                            assets/guoxu-hotpot-spacious-seating-400.jpg 400w,
+                            assets/guoxu-hotpot-spacious-seating-800.jpg 800w
+                        "
+                        sizes="(max-width: 680px) calc(100vw - 44px), 100vw"
+                        alt="鍋序火鍋店內寬敞的用餐座位空間，約可容納 60 人"
+                        width="1483"
+                        height="1104"
+                        loading="lazy"
+                        decoding="async">
+                </figure>
 
                 <p class="environment-intro">
                     無論是與朋友聚餐、家人相聚，
@@ -331,17 +351,8 @@
                     都能在鍋序享受屬於自己的美好用餐時光。
                 </p>
 
-                <!-- 之後替換成店內實拍照片 -->
-                <figure class="environment-photo">
-                    <div class="environment-placeholder">
-                        <img src="assets/mascot-hero-148.png"
-                             alt=""
-                             loading="lazy">
-                        <span>店內環境照片</span>
-                    </div>
-                </figure>
-
             </section>
+
 
             <!-- 自助吧 -->
             <section class="menu-block" id="buffet">
@@ -367,13 +378,19 @@
                     <!-- 飲料 -->
                     <article class="buffet-card">
                         <div class="buffet-picture">
-                            <div class="environment-placeholder">
-                                <img src="assets/mascot-hero-148.png"
-                                     alt=""
-                                     loading="lazy">
-                                <span>飲料照片</span>
-                            </div>
-                        </div>
+                            <img
+                                src="assets/guoxu-buffet-drinks-800.jpg"
+                                srcset="
+                                    assets/guoxu-buffet-drinks-400.jpg 400w,
+                                    assets/guoxu-buffet-drinks-800.jpg 800w
+                                "
+                                sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 920px) calc(50vw - 40px), 280px"
+                                alt="鍋序火鍋自助吧飲料區"
+                                width="1044"
+                                height="1569"
+                                loading="lazy"
+                                decoding="async">
+                </div>
 
                         <div class="buffet-content">
                             <span class="buffet-number">01 / BEVERAGES</span>
@@ -388,13 +405,20 @@
                     <!-- 水果 -->
                     <article class="buffet-card">
                         <div class="buffet-picture">
-                            <div class="environment-placeholder">
-                                <img src="assets/mascot-hero-148.png"
-                                     alt=""
-                                     loading="lazy">
-                                <span>水果照片</span>
-                            </div>
+                            <img
+                                src="assets/guoxu-buffet-seasonal-fruit-800.jpg"
+                                srcset="
+                                    assets/guoxu-buffet-seasonal-fruit-400.jpg 400w,
+                                    assets/guoxu-buffet-seasonal-fruit-800.jpg 800w
+                            "
+                            sizes="(max-width: 680px) 100vw, 360px"
+                            alt="鍋序火鍋自助吧提供依季節調整的多種新鮮水果"
+                            width="1138"
+                            height="966"
+                            loading="lazy"
+                            decoding="async">
                         </div>
+
 
                         <div class="buffet-content">
                             <span class="buffet-number">02 / FRUIT</span>
@@ -409,12 +433,18 @@
                     <!-- 布丁 -->
                     <article class="buffet-card">
                         <div class="buffet-picture">
-                            <div class="environment-placeholder">
-                                <img src="assets/mascot-hero-148.png"
-                                     alt=""
-                                     loading="lazy">
-                                <span>布丁照片</span>
-                            </div>
+                            <img
+                                src="assets/guoxu-buffet-egg-pudding-800.jpg"
+                                srcset="
+                                    assets/guoxu-buffet-egg-pudding-400.jpg 400w,
+                                    assets/guoxu-buffet-egg-pudding-800.jpg 800w
+                                "
+                                sizes="(max-width: 680px) 100vw, 360px"
+                                alt="鍋序火鍋自助吧提供的雞蛋布丁，放置於冰櫃中供顧客自取"
+                                width="1314"
+                                height="1246"
+                                loading="lazy"
+                                decoding="async">
                         </div>
 
                         <div class="buffet-content">
@@ -430,13 +460,20 @@
                     <!-- 小美冰淇淋 -->
                     <article class="buffet-card">
                         <div class="buffet-picture">
-                            <div class="environment-placeholder">
-                                <img src="assets/mascot-hero-148.png"
-                                     alt=""
-                                     loading="lazy">
-                                <span>小美冰淇淋照片</span>
-                            </div>
+                            <img
+                                src="assets/guoxu-buffet-mimei-ice-cream-800.jpg"
+                                srcset="
+                                    assets/guoxu-buffet-mimei-ice-cream-400.jpg 400w,
+                                    assets/guoxu-buffet-mimei-ice-cream-800.jpg 800w
+                                "
+                                sizes="(max-width: 680px) 100vw, 360px"
+                                alt="鍋序火鍋自助吧的小美冰淇淋冷凍櫃，提供多種口味選擇"
+                                width="1478"
+                                height="1108"
+                                loading="lazy"
+                                decoding="async">
                         </div>
+                        
 
                         <div class="buffet-content">
                             <span class="buffet-number">04 / ICE CREAM</span>
@@ -451,12 +488,18 @@
                     <!-- 地瓜片 -->
                     <article class="buffet-card">
                         <div class="buffet-picture">
-                            <div class="environment-placeholder">
-                                <img src="assets/mascot-hero-148.png"
-                                     alt=""
-                                     loading="lazy">
-                                <span>地瓜片照片</span>
-                            </div>
+                            <img
+                                src="assets/guoxu-buffet-sweet-potato-chips-800.jpg"
+                                srcset="
+                                    assets/guoxu-buffet-sweet-potato-chips-400.jpg 400w,
+                                    assets/guoxu-buffet-sweet-potato-chips-800.jpg 800w
+                                "
+                                sizes="(max-width: 680px) 100vw, 360px"
+                                alt="鍋序火鍋自助吧的爆米花機，提供地瓜片與麻花捲選擇"
+                                width="1343"
+                                height="1219"
+                                loading="lazy"
+                                decoding="async">
                         </div>
 
                         <div class="buffet-content">
@@ -487,14 +530,19 @@
                 </div>
 
                 <article class="staple-card">
-
                     <div class="buffet-picture">
-                        <div class="environment-placeholder">
-                            <img src="assets/mascot-hero-148.png"
-                                 alt=""
-                                 loading="lazy">
-                            <span>王子麵與白飯照片</span>
-                        </div>
+                        <img
+                            src="assets/guoxu-buffet-noodles-rice-800.jpg"
+                            srcset="
+                                assets/guoxu-buffet-noodles-rice-400.jpg 400w,
+                                assets/guoxu-buffet-noodles-rice-800.jpg 800w
+                            "
+                            sizes="(max-width: 680px) 100vw, 360px"
+                            alt="鍋序火鍋自助吧提供王子麵、冬粉、鍋燒意麵與白飯吃到飽"
+                            width="1313"
+                            height="1247"
+                            loading="lazy"
+                            decoding="async">
                     </div>
 
                     <div class="buffet-content">
