@@ -1,589 +1,202 @@
-
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#8e2428">
-
-    <!-- Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PHSNV5QQ"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-    </script>
-    <!-- End Google Tag Manager -->
-
-    <script>
-        document.documentElement.classList.add('js');
-    </script>
-
-    <!-- SEO -->
-    <title>店內環境與自助吧｜鍋序 — 嘉義民雄個人小火鍋</title>
-
-    <meta name="description" content="嘉義民雄中正大學旁的鍋序火鍋，提供舒適用餐空間，內用享有飲料、水果、布丁、小美冰淇淋、地瓜片、王子麵及白飯無限供應。">
-
-    <link rel="canonical" href="https://guoxuhotpot.github.io/guoxu-hotpot/environment.html">
-
-    <meta property="og:site_name" content="鍋序 GUO XU HOT POT">
-    <meta property="og:locale" content="zh_TW">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://guoxuhotpot.github.io/guoxu-hotpot/environment.html">
-    <meta property="og:title" content="店內環境與自助吧｜鍋序火鍋">
-    <meta property="og:description" content="內用自助吧無限享用，飲料、水果、布丁、冰淇淋、地瓜片、王子麵與白飯。">
-    <meta property="og:image" content="https://guoxuhotpot.github.io/guoxu-hotpot/assets/og-image.jpg">
-
-    <meta name="twitter:card" content="summary_large_image">
-
-    <!-- 網站圖示 -->
-    <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
-    <link rel="apple-touch-icon" href="assets/favicon-180.png">
-
-    <!-- 原本網站字體 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
-
-    <!-- 使用原本網站的共用 CSS -->
-    <link rel="stylesheet" href="styles.css">
-
-    <!-- 店內環境專用樣式 -->
-    <style>
-        .environment-page .menu-block:first-of-type {
-            padding-top: 20px;
-        }
-
-        .environment-page .section-top {
-            margin-bottom: 24px;
-        }
-
-        .environment-intro {
-            font-size: 16px;
-            line-height: 1.9;
-            margin: 0 0 24px;
-        }
-
-        /* 店內環境主照片 */
-        .environment-photo {
-            margin: 0;
-            border: 2px solid var(--ink);
-            background: var(--board);
-            overflow: hidden;
-        }
-
-        .environment-photo img {
-            width: 100%;
-            aspect-ratio: 16 / 7;
-            object-fit: cover;
-        }
-
-        /* 照片預留區 */
-        .environment-placeholder {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            aspect-ratio: 16 / 7;
-            background: var(--board);
-            color: var(--deep);
-            font-weight: 700;
-            gap: 12px;
-            padding: 24px;
-        }
-
-        .environment-placeholder::before {
-            content: "";
-            position: absolute;
-            inset: 12px;
-            border: 1px dashed var(--dash);
-            pointer-events: none;
-        }
-
-        .environment-placeholder img {
-            width: 100px;
-            height: auto;
-            aspect-ratio: auto;
-            object-fit: contain;
-        }
-
-        /* 自助吧卡片 */
-        .buffet-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .buffet-card {
-            border: 2px solid var(--ink);
-            background: var(--paper);
-            overflow: hidden;
-        }
-
-        .buffet-picture {
-            position: relative;
-            aspect-ratio: 4 / 3;
-            background: var(--board);
-            overflow: hidden;
-            border-bottom: 2px solid var(--ink);
-        }
-
-        .buffet-picture > img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .buffet-picture .environment-placeholder {
-            height: 100%;
-            aspect-ratio: auto;
-        }
-
-        .buffet-picture .environment-placeholder img {
-            width: 85px;
-            height: auto;
-        }
-
-        .buffet-content {
-            padding: 22px;
-        }
-
-        .buffet-content h3 {
-            font-size: 24px;
-            font-weight: 900;
-            color: var(--deep);
-            margin: 8px 0 12px;
-        }
-
-        .buffet-content p {
-            font-size: 16px;
-            line-height: 1.9;
-            margin: 0;
-        }
-
-        .buffet-number {
-            color: var(--red);
-            font-size: 13px;
-            letter-spacing: 2px;
-            font-weight: 900;
-        }
-
-        /* 主食區 */
-        .staple-card {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            border: 2px solid var(--ink);
-            background: var(--paper);
-        }
-
-        .staple-card .buffet-picture {
-            border-bottom: 0;
-            border-right: 2px solid var(--ink);
-        }
-
-        .staple-card .buffet-content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 30px;
-        }
-
-        .staple-card h3 {
-            font-size: 30px;
-        }
-
-        /* 響應式設計 */
-        @media (max-width: 920px) {
-            .buffet-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 16px;
-            }
-        }
-
-        @media (max-width: 680px) {
-            .buffet-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .staple-card {
-                grid-template-columns: 1fr;
-            }
-
-            .staple-card .buffet-picture {
-                border-right: 0;
-                border-bottom: 2px solid var(--ink);
-            }
-
-            .staple-card .buffet-content {
-                padding: 20px;
-            }
-
-            .environment-placeholder {
-                aspect-ratio: 4 / 3;
-            }
-
-            .buffet-content {
-                padding: 18px;
-            }
-
-            .buffet-content h3 {
-                font-size: 22px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8e2428">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PHSNV5QQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<script>document.documentElement.classList.add('js')</script>
+<title>店內環境與自助吧｜鍋序，民雄中正大學旁</title>
+<meta name="description" content="鍋序內用空間與自助吧：飲料、水果、布丁、小美冰淇淋、地瓜片、王子麵與白飯無限享用。用餐 90 分鐘、免訂位，店旁就是停車場。">
+<link rel="canonical" href="https://guoxuhotpot.github.io/guoxu-hotpot/environment.html">
+<meta property="og:site_name" content="鍋序 GUO XU HOT POT">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://guoxuhotpot.github.io/guoxu-hotpot/environment.html">
+<meta property="og:title" content="店內環境與自助吧｜鍋序，民雄中正大學旁">
+<meta property="og:description" content="鍋序內用空間與自助吧：飲料、水果、布丁、小美冰淇淋、地瓜片、王子麵與白飯無限享用。用餐 90 分鐘、免訂位，店旁就是停車場。">
+<meta property="og:image" content="https://guoxuhotpot.github.io/guoxu-hotpot/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="鍋序三鍋的生鮮食材配置照，附醬料、青蔥與辣椒">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "鍋序店內環境與自助吧",
+  "url": "https://guoxuhotpot.github.io/guoxu-hotpot/environment.html",
+  "@id": "https://guoxuhotpot.github.io/guoxu-hotpot/environment.html#webpage",
+  "inLanguage": "zh-Hant",
+  "dateModified": "2026-11-30",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://guoxuhotpot.github.io/guoxu-hotpot/#website",
+    "name": "鍋序 GUO XU HOT POT",
+    "url": "https://guoxuhotpot.github.io/guoxu-hotpot/"
+  },
+  "about": {
+    "@type": "Restaurant",
+    "@id": "https://guoxuhotpot.github.io/guoxu-hotpot/#restaurant",
+    "name": "鍋序",
+    "telephone": "+886-5-272-2525"
+  }
+}
+</script>
 </head>
-
 <body>
-
 <a class="skip" href="#main">跳至主要內容</a>
 
-<!-- 原本網站導覽列 -->
-<header class="header">
-    <div class="container navwrap">
-
-        <a href="index.html" class="logo" aria-label="鍋序首頁">
-            <img src="assets/mascot-hero-74.png"
-                 srcset="assets/mascot-hero-74.png 74w, assets/mascot-hero-148.png 148w"
-                 sizes="40px"
-                 width="40"
-                 height="42"
-                 alt="鍋序笑臉鍋吉祥物">
-
-            <span>鍋序<small>GUO XU HOT POT</small></span>
-        </a>
-
-        <a class="open-now open-now--head"
-           href="index.html#hours"
-           aria-live="polite">
-
-            <span class="dot" aria-hidden="true"></span>
-            <span class="open-now-text">
-                平日晚間 17:00–21:30，週六 11:00–21:30
-            </span>
-        </a>
-
-        <nav id="nav" aria-label="網站選單">
-            <a href="index.html">首頁</a>
-            <a href="menu.html">菜單</a>
-            <a href="visit.html">怎麼來</a>
-            <a href="pot.html" class="nav-sub">鍋品介紹</a>
-            <a href="guide.html" class="nav-sub">吃鍋指南</a>
-            <a href="environment.html" class="nav-sub" aria-current="page">店內環境</a>
-        </nav>
-
-        <a class="header-cta"
-           href="https://www.google.com/maps/dir/?api=1&amp;destination=23.5572127,120.472024"
-           target="_blank"
-           rel="noopener">
-            導航 <span aria-hidden="true">↗</span>
-        </a>
-
-        <button class="hamburger"
-                id="toggle"
-                aria-label="展開選單"
-                aria-expanded="false"
-                aria-controls="nav">
-            <span aria-hidden="true">☰</span>
-        </button>
-
-    </div>
-</header>
+<header class="header"><div class="container navwrap">
+<a href="index.html" class="logo" aria-label="鍋序首頁"><img src="assets/mascot-hero-74.png" srcset="assets/mascot-hero-74.png 74w, assets/mascot-hero-148.png 148w" sizes="(max-width:680px) 44px, 40px" width="40" height="42" alt="鍋序笑臉鍋吉祥物"><span>鍋序<small>GUO XU HOT POT</small></span></a>
+<a class="open-now open-now--head" href="index.html#hours" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="open-now-text">平日晚間 17:00–21:30，週六 11:00–21:30</span><span class="sr-only">，看完整營業時間</span></a>
+<nav id="nav" aria-label="網站選單">
+<a href="index.html">首頁</a>
+<a href="menu.html">菜單</a>
+<a href="environment.html" aria-current="page">店內環境</a>
+<a href="visit.html">怎麼來</a>
+<a href="pot.html" class="nav-sub">鍋品介紹</a>
+<a href="guide.html" class="nav-sub">吃鍋指南</a>
+</nav>
+<a class="header-cta" href="https://www.google.com/maps/dir/?api=1&amp;destination=23.5572127,120.472024" target="_blank" rel="noopener">導航 <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>
+<button class="hamburger" id="toggle" aria-label="展開選單" aria-expanded="false" aria-controls="nav"><span aria-hidden="true">☰</span></button>
+</div></header>
 
 <main id="main" tabindex="-1">
 
-    <!-- 與菜單頁相同的紅色標題區 -->
-    <section class="page-head">
-        <div class="container">
-            <h1>店內環境｜鍋序</h1>
-            <p>
-                好好吃一鍋，好好過一天。
-                <strong>內用自助吧無限享用</strong>，
-                享受自在又豐富的用餐時光。
-            </p>
-        </div>
-    </section>
+<!-- 臨時公告（預設隱藏）：只有改時間或臨時公休時才在這裡加 .notice-bar 一列，平常不放。樣式見 styles.css。 -->
 
-    <section class="section menu-page environment-page">
-        <div class="container">
+<section class="page-head">
+  <div class="container">
+    <h1>店內環境與自助吧</h1>
+    <p>民雄・中正大學旁的鍋序，內用自助吧免費含在鍋物裡——飲料、水果、點心到冰淇淋都有；用餐 90 分鐘、免訂位，店旁就是停車場。</p>
+  </div>
+</section>
 
-            <!-- 分類捷徑 -->
-            <nav class="menu-shortcut" aria-label="店內環境分類捷徑">
-                <a href="#interior">用餐空間</a>
-                <a href="#buffet">飲品與點心</a>
-                <a href="#staple">主食供應</a>
-            </nav>
+<section class="section">
+  <div class="container">
 
-            <!-- 店內環境 -->
-            <section class="menu-block" id="interior">
+    <div class="section-top">
+      <div><h2>自助吧</h2></div>
+    </div>
 
-                <div class="section-top">
-                    <div>
-                        <span class="small-label">用餐空間</span>
-                        <h2>店內環境</h2>
-                    </div>
-                    <p>享受自在的用餐時光。</p>
-                </div>
+    <p>不只是一鍋美味，更是一場豐富的味蕾饗宴！鍋序火鍋提供多樣飲品、清爽水果、經典點心與冰淇淋，內用自助吧無限享用，為每一次用餐增添滿滿幸福感。</p>
 
-                <p class="environment-intro">
-                    無論是與朋友聚餐、家人相聚，
-                    或是一個人享用熱騰騰的小火鍋，
-                    都能在鍋序享受屬於自己的美好用餐時光。
-                </p>
+    <div class="pot-cards">
 
-                <!-- 之後替換成店內實拍照片 -->
-                <figure class="environment-photo">
-                    <div class="environment-placeholder">
-                        <img src="assets/mascot-hero-148.png"
-                             alt=""
-                             loading="lazy">
-                        <span>店內環境照片</span>
-                    </div>
-                </figure>
+      <article class="pot-card">
+        <h3>飲料</h3>
+        <p class="pot-lede">清涼飲品與香醇咖啡自由取用，為熱騰騰的鍋物增添清爽滋味。</p>
+      </article>
 
-            </section>
+      <article class="pot-card">
+        <h3>水果</h3>
+        <p class="pot-lede">清甜爽口的水果，為豐盛的火鍋饗宴帶來清新的味覺享受。</p>
+      </article>
 
-            <!-- 自助吧 -->
-            <section class="menu-block" id="buffet">
+      <article class="pot-card">
+        <h3>布丁</h3>
+        <p class="pot-lede">細緻滑嫩的口感，搭配香甜滋味，為餐後時光增添一點甜蜜。</p>
+      </article>
 
-                <div class="section-top">
-                    <div>
-                        <span class="small-label">自助吧</span>
-                        <h2>
-                            飲品與點心
-                            <span class="menu-badge">無限享用</span>
-                        </h2>
-                    </div>
-                </div>
+      <article class="pot-card">
+        <h3>小美冰淇淋</h3>
+        <p class="pot-lede">經典不敗的童年滋味，香濃冰涼、綿密順口，為火鍋饗宴畫下甜美句點。</p>
+      </article>
 
-                <p class="environment-intro">
-                    不只是一鍋美味，更是一場豐富的味蕾饗宴！
-                    鍋序火鍋提供多樣飲品、清爽水果、經典點心與冰淇淋，
-                    內用自助吧無限享用，為每一次用餐增添滿滿幸福感。
-                </p>
+      <article class="pot-card">
+        <h3>地瓜片</h3>
+        <p class="pot-lede">金黃酥脆的地瓜片，保留地瓜的自然香甜，每一口都是令人回味的懷舊滋味。</p>
+      </article>
 
-                <div class="buffet-grid">
+      <article class="pot-card">
+        <h3>王子麵＆白飯 <span class="menu-badge menu-badge--sm">吃到飽</span></h3>
+        <p class="pot-lede">香Ｑ王子麵與熱騰騰的白飯無限供應，搭配各式特色鍋物，讓你吃得滿足又盡興。</p>
+      </article>
 
-                    <!-- 飲料 -->
-                    <article class="buffet-card">
-                        <div class="buffet-picture">
-                            <div class="environment-placeholder">
-                                <img src="assets/mascot-hero-148.png"
-                                     alt=""
-                                     loading="lazy">
-                                <span>飲料照片</span>
-                            </div>
-                        </div>
+    </div>
 
-                        <div class="buffet-content">
-                            <span class="buffet-number">01 / BEVERAGES</span>
-                            <h3>飲料</h3>
-                            <p>
-                                清涼飲品與香醇咖啡自由取用，
-                                為熱騰騰的鍋物增添清爽滋味。
-                            </p>
-                        </div>
-                    </article>
+    <p class="table-note">自助吧品項以現場供應為準；限內用，外帶不提供。</p>
 
-                    <!-- 水果 -->
-                    <article class="buffet-card">
-                        <div class="buffet-picture">
-                            <div class="environment-placeholder">
-                                <img src="assets/mascot-hero-148.png"
-                                     alt=""
-                                     loading="lazy">
-                                <span>水果照片</span>
-                            </div>
-                        </div>
+  </div>
+</section>
 
-                        <div class="buffet-content">
-                            <span class="buffet-number">02 / FRUIT</span>
-                            <h3>水果</h3>
-                            <p>
-                                清甜爽口的水果，
-                                為豐盛的火鍋饗宴帶來清新的味覺享受。
-                            </p>
-                        </div>
-                    </article>
+<section class="section">
+  <div class="container">
 
-                    <!-- 布丁 -->
-                    <article class="buffet-card">
-                        <div class="buffet-picture">
-                            <div class="environment-placeholder">
-                                <img src="assets/mascot-hero-148.png"
-                                     alt=""
-                                     loading="lazy">
-                                <span>布丁照片</span>
-                            </div>
-                        </div>
+    <div class="section-top">
+      <div><h2>內用資訊</h2></div>
+    </div>
 
-                        <div class="buffet-content">
-                            <span class="buffet-number">03 / PUDDING</span>
-                            <h3>布丁</h3>
-                            <p>
-                                細緻滑嫩的口感，搭配香甜滋味，
-                                為餐後時光增添一點甜蜜。
-                            </p>
-                        </div>
-                    </article>
+    <dl class="info-rows">
+      <div><dt>用餐時間</dt><dd>90 分鐘</dd></div>
+      <div><dt>訂位</dt><dd>不做，現場候位</dd></div>
+      <div><dt>外食</dt><dd>禁帶外食與飲料</dd></div>
+      <div><dt>共鍋費</dt><dd>每人 100 元，可折抵單點加購（身高 120 公分以上適用）</dd></div>
+      <div><dt>停車</dt><dd>店旁公共開放停車場，機車汽車皆可，步行約 1 分鐘</dd></div>
+    </dl>
 
-                    <!-- 小美冰淇淋 -->
-                    <article class="buffet-card">
-                        <div class="buffet-picture">
-                            <div class="environment-placeholder">
-                                <img src="assets/mascot-hero-148.png"
-                                     alt=""
-                                     loading="lazy">
-                                <span>小美冰淇淋照片</span>
-                            </div>
-                        </div>
+  </div>
+</section>
 
-                        <div class="buffet-content">
-                            <span class="buffet-number">04 / ICE CREAM</span>
-                            <h3>小美冰淇淋</h3>
-                            <p>
-                                經典不敗的童年滋味，香濃冰涼、綿密順口，
-                                為火鍋饗宴畫下甜美句點。
-                            </p>
-                        </div>
-                    </article>
-
-                    <!-- 地瓜片 -->
-                    <article class="buffet-card">
-                        <div class="buffet-picture">
-                            <div class="environment-placeholder">
-                                <img src="assets/mascot-hero-148.png"
-                                     alt=""
-                                     loading="lazy">
-                                <span>地瓜片照片</span>
-                            </div>
-                        </div>
-
-                        <div class="buffet-content">
-                            <span class="buffet-number">05 / SNACKS</span>
-                            <h3>地瓜片</h3>
-                            <p>
-                                金黃酥脆的地瓜片，保留地瓜的自然香甜，
-                                每一口都是令人回味的懷舊滋味。
-                            </p>
-                        </div>
-                    </article>
-
-                </div>
-
-            </section>
-
-            <!-- 主食供應 -->
-            <section class="menu-block" id="staple">
-
-                <div class="section-top">
-                    <div>
-                        <span class="small-label">主食</span>
-                        <h2>
-                            王子麵＆白飯
-                            <span class="menu-badge">吃到飽</span>
-                        </h2>
-                    </div>
-                </div>
-
-                <article class="staple-card">
-
-                    <div class="buffet-picture">
-                        <div class="environment-placeholder">
-                            <img src="assets/mascot-hero-148.png"
-                                 alt=""
-                                 loading="lazy">
-                            <span>王子麵與白飯照片</span>
-                        </div>
-                    </div>
-
-                    <div class="buffet-content">
-                        <span class="buffet-number">06 / RICE &amp; NOODLES</span>
-
-                        <h3>主食無限供應</h3>
-
-                        <p>
-                            香Ｑ王子麵與熱騰騰的白飯無限供應，
-                            搭配各式特色鍋物，
-                            讓你吃得滿足又盡興。
-                        </p>
-                    </div>
-
-                </article>
-
-            </section>
-
-            <!-- 底部按鈕 -->
-            <div class="page-cta">
-                <a class="main-btn" href="menu.html">
-                    查看完整菜單
-                </a>
-
-                <a class="outline-btn" href="visit.html">
-                    怎麼來・停車與地圖
-                </a>
-
-                <a class="outline-btn" href="index.html">
-                    回鍋序首頁
-                </a>
-            </div>
-
-        </div>
-    </section>
+<div class="container">
+  <div class="page-cta">
+    <a class="main-btn" href="menu.html">看菜單</a>
+    <a class="outline-btn" href="visit.html">怎麼來</a>
+  </div>
+</div>
 
 </main>
 
-<!-- 沿用原本網站頁尾樣式 -->
-<footer class="footer--deep">
-
-    <div class="container">
-        <div class="footer-grid">
-
-            <div class="footer-col footer-brand">
-                <a href="index.html" class="footer-logo">
-                    <img src="assets/mascot-hero-74.png"
-                         width="40"
-                         height="42"
-                         alt=""
-                         loading="lazy">
-                    鍋序
-                </a>
-
-                <p class="footer-tagline">
-                    好好吃一鍋，好好過一天。
-                </p>
-
-                <p class="footer-address">
-                    621 嘉義縣民雄鄉三興村神農路186巷2-7號
-                </p>
-
-                <p>
-                    <a href="tel:+88652722525">05-272-2525</a>
-                </p>
-            </div>
-
-            <div class="footer-col">
-                <nav class="footer-nav" aria-label="頁尾導覽">
-                    <a href="index.html">首頁</a>
-                    <a href="menu.html">菜單</a>
-                    <a href="visit.html">怎麼來</a>
-                    <a href="pot.html">鍋品介紹</a>
-                    <a href="guide.html">吃鍋指南</a>
-                    <a href="environment.html">店內環境</a>
-                </nav>
-            </div>
-
-        </div>
-
-        <p class="footer-note">
-            © 鍋序 GUO XU HOT POT
-        </p>
+<footer class="footer--deep"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <a href="./" class="footer-logo"><img src="assets/mascot-hero-74.png" srcset="assets/mascot-hero-74.png 74w, assets/mascot-hero-148.png 148w" sizes="40px" width="40" height="42" alt="" loading="lazy">鍋序</a>
+      <p class="footer-tagline">好好吃一鍋，好好過一天。</p>
+      <p class="footer-address">621 嘉義縣民雄鄉三興村神農路186巷2-7號</p>
+      <span class="footer-social"><a class="ig-qr" href="https://www.instagram.com/hot_pot_03_20/" target="_blank" rel="noopener" aria-label="掃描或點擊前往鍋序火鍋 Instagram（@hot_pot_03_20，另開新視窗）"><img src="assets/ig-qr.png" alt="鍋序火鍋 Instagram QR code（@hot_pot_03_20）" width="400" height="400" loading="lazy" decoding="async"></a><a class="ig-qr line-qr" href="https://lin.ee/pNhpsoc" target="_blank" rel="noopener" aria-label="掃描或點擊加入鍋序 LINE 好友（另開新視窗）"><img src="assets/line-qr.png" alt="鍋序 LINE 官方 QR code" width="360" height="360" loading="lazy" decoding="async"></a></span>
     </div>
+    <nav class="footer-col" aria-label="頁尾導覽">
+      <h2 class="footer-heading">快速導覽</h2>
+      <div class="footer-nav"><a href="./">首頁</a><a href="menu.html">菜單</a><a href="environment.html">店內環境</a><a href="visit.html">怎麼來</a><a href="pot.html" class="nav-sub">鍋品介紹</a><a href="guide.html" class="nav-sub">吃鍋指南</a></div>
+    </nav>
+    <div class="footer-col">
+      <h2 class="footer-heading">開鍋營業時間</h2>
+      <dl class="footer-hours">
+        <div><dt>平日（一至五）</dt><dd>17:00–21:30</dd></div>
+        <div class="is-sat"><dt>週六</dt><dd>11:00–21:30</dd></div>
+        <div><dt>週日</dt><dd>17:00–21:30</dd></div>
+      </dl>
+      <p class="footer-muted">週六全日供餐・唯一中午開鍋</p>
+      <p class="footer-muted">用餐 90 分鐘・免訂位・現場候位</p>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading">門市與停車</h2>
+      <p class="footer-phone"><a href="tel:+88652722525">05-272-2525</a></p>
+      <p>店旁公共停車場，步行約 1 分鐘</p>
+      <p class="footer-muted">可外帶，電話或現場點餐皆可，無價差</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-note">© 2026 鍋序 GUO XU HOT POT・資訊更新：2026-11-30</p>
+    <p class="footer-note">平日晚間 17:00–21:30，週六 11:00–21:30・<a class="ink-link" href="index.html#hours">營業時間</a>・<a class="ink-link" href="visit.html">怎麼來</a></p>
+  </div>
+</div></footer>
 
-</footer>
-
-<!-- 使用原本網站的 JavaScript -->
-<script src="script.js" defer></script>
-
+<script src="script.js"></script>
 </body>
 </html>
