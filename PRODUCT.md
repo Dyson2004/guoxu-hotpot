@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-> 最後更新：2026-11-30
+> 最後更新：2026-12-02
 > 本檔是「內容與資料」的唯一真實來源（Single Source of Truth）。改文案、改價、補資料，先改這裡或照這裡的規則改。
 
 ## Platform
@@ -129,7 +129,7 @@ web
 - [ ] 招牌是哪一鍋
 - [x] 共鍋費原文（2026-11-12：每人 100 元、可折抵單點加購、身高 120 公分以上適用；來源：2026-04 菜單板照片。2026-11-14：全站移除「菜單板標示」內部查證語）
 - [ ] 鯛魚鍋／海鮮鍋可否換牛／羊／雞肉（2026-04 板打 X，與現行 +10 寫法牴觸；待店家確認）
-- [x] Instagram／LINE 官方帳號網址（2026-11-13：IG @hot_pot_03_20 → https://www.instagram.com/hot_pot_03_20/ 去 ?dlrf= 追蹤參數；LINE 加好友 https://lin.ee/pNhpsoc；已上站：footer 5 頁＋visit.html 資訊卡＋JSON-LD sameAs）
+- [x] Instagram／LINE 官方帳號網址（2026-11-13：IG @hot_pot_03_20 → https://www.instagram.com/hot_pot_03_20/ 去 ?dlrf= 追蹤參數；LINE 加好友 https://lin.ee/pNhpsoc；已上站：footer 6 頁＋visit.html 資訊卡＋JSON-LD sameAs）
 - [ ] IG bio 營業時間寫「一～五、日｜17:00－22:30」，與站上以 Google 商家檔案為權威源的 21:30 不一致；2026-11-13 記錄，待店家確認（網站維持 21:30 不動）
 - [ ] 共鍋費的計費對象（同桌每人／加人每人／全桌都點鍋時是否收取）待店家確認。
 - [ ] 單點「軟絲」與拼盤「魷魚圈」是否同一品項，待店家確認。
