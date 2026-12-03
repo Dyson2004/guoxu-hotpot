@@ -1825,3 +1825,7 @@ footer.footer--deep .footer-hours .is-sat dd{color:var(--yellow)}
 .map-caption{font-size:11px}
 /* 2026-12-03 WCAG 2.2 AA（visit.html 限，nested-card 展平）：.park-tag 已在 .map-window 內，移除其本身卡片化（border/陰影/背景），文字改落在 .map-window 的 --map-paper 上（對比足夠），保留定位、字級、--map-* 與 .map-studio。append-only。 */
 .park-tag{border:0;box-shadow:none;background:transparent}
+/* 2026-12-03 深色頁尾快速導覽：兩欄 column flow（左欄主軸三項、右欄次級三項） */
+footer.footer--deep .footer-nav{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-flow:column;gap:0 12px}
+/* 2026-12-03 深色頁尾快速導覽：補明確 3 列，避免 column flow 另開新欄變成 6 欄 1 列 */
+footer.footer--deep .footer-nav{grid-template-rows:repeat(3,min-content)}

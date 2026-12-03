@@ -490,7 +490,7 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 
 本輪只動深色頁尾（`footer.footer--deep`）的第二、第三欄：`styles.css` 追加三十＋7 檔 HTML 的 `.footer-nav`（每檔刪一個連結）＋6 頁的營業時間欄改 `dl.footer-hours`。不新增色票、不新增斷點、不改任何營業時間字串與價格。
 
-- **快速導覽 7 → 6 項**：移除 `<a href="index.html#hours">營業時間</a>`，其餘 6 項與 header 導覽逐項相同（首頁／菜單／店內環境／怎麼來／鍋品介紹／吃鍋指南）。理由：營業時間在頁尾出現三次（nav、隔壁整欄時刻表、`.footer-bottom` 的 `.ink-link`），砍掉 nav 那一個不損失入口，且讓 header 與 footer 導覽一字不差。7 檔（含 404 簡化頁尾）同步。
+- **快速導覽 7 → 6 項**：移除 `<a href="index.html#hours">營業時間</a>`，其餘 6 項與 header 導覽逐項相同（首頁／菜單／怎麼來／鍋品介紹／吃鍋指南／店內環境）。理由：營業時間在頁尾出現三次（nav、隔壁整欄時刻表、`.footer-bottom` 的 `.ink-link`），砍掉 nav 那一個不損失入口，且讓 header 與 footer 導覽一字不差。7 檔（含 404 簡化頁尾）同步。
 - **桌機 ≥921px 改 2 欄**：`grid-template-columns:repeat(2,1fr)`＋`gap:0 12px`＋`a{padding:12px 6px}`，欄高由 7×44≈308px 收到 3 列×44≈132px，四欄高度才站得平。不是新模式——≤680px 自 2026-11-23 追加十二起本來就是 2 欄（`styles.css:1212`），桌機只是把同一套拉到 ≥ 側；681–920px 維持既有單欄（該區間頁尾是 2 欄 grid，導覽單欄才不會擠）。
 - **`.nav-sub` 虛線在頁尾內收掉**：原本 `a[href="visit.html"] + .nav-sub::before` 的虛線分隔掛在「怎麼來」後面，進格子後會歪在「鍋品介紹」左側，故 `footer.footer--deep .footer-nav a[href="visit.html"]+.nav-sub::before{content:none}` 並把 `margin-inline-start` 歸零。次要項的層級改由既有 `nav-sub`（13px／400／`--sand` 較淡）表達，不另加線索。header 導覽的虛線不受影響。
 - **`.footer-hours`（新元件類別，只存在於深色頁尾）**：`<dl>` 內三個 `<div>`，每列 `display:flex;align-items:baseline;gap:8px`——`dt` 固定寬（`flex:0 0 auto`，`--sand` 14px）、`dt::after` 是 `flex:1 1 auto` 的 `border-bottom:1px dashed var(--line)` 引導線（`translateY(-3px)` 對齊基線）、`dd` 右對齊（`flex:0 0 auto`，`--on-red` 14px／900／`font-variant-numeric:tabular-nums`）。`--line` 只作虛線、不作文字色；三行時間右緣成一直線。
