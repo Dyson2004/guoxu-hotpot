@@ -529,3 +529,27 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 - **`.hero` 原 clamp `styles.css:1141` 歷史保留**；`.hero` `styles.css:945`／`:1137` 兩層 `hero-fiber`＋`hero-cover` 死規則記述**已因 CSS 移除而改為「CSS 宣告已移除、資產保留、不再載入」**（styles.css 內行號隨移除位移、不重新編號）。
 - `.hero-facts` 歷史不刪；僅修正與 `styles.css` 現況衝突的「舊規則留待除役／仍保留／死規則」述語；`.hero-photo__price` 退役紀錄、`.pot-photo--text`、`.hero-cover`、`hero-fiber` 等**其他未清理技術債不動**。
 - 本輪**no CDP、no rendered-diff claim、no test**；`styles.css` 行號不重新編號；`sitemap.xml` 未 bump；不 commit、不 push。
+
+
+## 2026-12-03 登記：pot.html 素食鍋（田園番茄／養身藥膳）改用風味參考圖
+
+本輪只動 `pot.html` 的素食兩卡（田園番茄鍋、養身藥膳鍋）：改用與特色區同名鍋的食材照（`pot-garden-tomato-*`、`pot-herbal-health-*`），`<figcaption>` 寫「風味示意圖，素食鍋實際配料以現場供應為準。」；經典／特色分區的 section-top `<p>` 改為 origin 短版（移除「價位帶…逐項價目」句）。`.pot-photo--brand` 在 HTML 已無使用者（`grep` 全站 0 match），規則保留未刪。
+
+### 素食兩卡
+- 圖：`<figure class="pot-photo">` + `<picture>`/`<source>`/`<img>`，src/srcset/sizes 與特色區同名鍋卡一致（`pot-garden-tomato-800/400`、`pot-herbal-health-800/400`）。
+- caption：`<figcaption>風味示意圖，素食鍋實際配料以現場供應為準。</figcaption>`。
+- alt：`鍋序田園番茄鍋風味參考圖片`、`鍋序養身藥膳鍋風味參考圖片`（風味參考圖，非成品湯照）。
+- 文字（h3／`pot-lede`）不變。
+
+### 經典／特色／素食 section-top
+- 經典 `<p>` 改為兩行：「從清甜高湯到濃郁鮮香，細細品味經典鍋物的不同風貌，找尋屬於自己的暖心滋味。」
+- 特色 `<p>` 改為兩行：「跳脫經典，探索更多風味。從濃郁奶香、酸甜蔬果到獨具特化的台式鍋物，為日常增添不一樣的美味體驗。」
+- 素食 `<p>` 改為三行：素食鍋物獨立一區、與葷食同價。／素食三鍋的逐項價格與完整價目，／見菜單頁素食鍋物。
+- 移除「價位帶…逐項價目…」句（經典／特色；價位本頁不列）。
+
+### `.pot-photo--brand` 現況
+- `grep` 全站 HTML 0 match；`.pot-photo--brand` CSS 規則保留（技術債，未清理）。
+
+### 本輪不變與驗證界線
+- h1／title／meta／og／JSON-LD 保持 16 種（本輪未動）；menu-shortcut 保持「經典 5 鍋／特色 8 鍋／素食 3 鍋」；頁尾 footer 與 head 保持本地版本；`AGENTS.md` 素食照片規則已同步。
+- **no CDP、no rendered-diff claim、no test**；`sitemap.xml` 未 bump；不 commit、不 push。
