@@ -48,192 +48,20 @@
     <!-- 使用原本網站的共用 CSS -->
     <link rel="stylesheet" href="styles.css">
 
-    <!-- 店內環境專用樣式 -->
-    <style>
-        .environment-page .menu-block:first-of-type {
-            padding-top: 20px;
-        }
+    <!-- WebPage JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://guoxuhotpot.github.io/guoxu-hotpot/environment.html#webpage",
+        "url": "https://guoxuhotpot.github.io/guoxu-hotpot/environment.html",
+        "name": "店內環境與自助吧",
+        "inLanguage": "zh-Hant",
+        "isPartOf": { "@id": "https://guoxuhotpot.github.io/guoxu-hotpot/#website" },
+        "about": { "@id": "https://guoxuhotpot.github.io/guoxu-hotpot/#restaurant" }
+    }
+    </script>
 
-        .environment-page .section-top {
-            margin-bottom: 24px;
-        }
-
-        .environment-intro {
-            font-size: 16px;
-            line-height: 1.9;
-            margin: 0 0 24px;
-        }
-
-        /* 店內環境主照片 */
-        .environment-photo {
-            margin: 0;
-            border: 2px solid var(--ink);
-            background: var(--board);
-            overflow: hidden;
-        }
-
-        .environment-photo img {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: auto;
-            object-fit: contain;
-        }
-
-        /* 照片預留區 */
-        .environment-placeholder {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            aspect-ratio: 16 / 7;
-            background: var(--board);
-            color: var(--deep);
-            font-weight: 700;
-            gap: 12px;
-            padding: 24px;
-        }
-
-        .environment-placeholder::before {
-            content: "";
-            position: absolute;
-            inset: 12px;
-            border: 1px dashed var(--dash);
-            pointer-events: none;
-        }
-
-        .environment-placeholder img {
-            width: 100px;
-            height: auto;
-            aspect-ratio: auto;
-            object-fit: contain;
-        }
-
-        /* 自助吧卡片 */
-        .buffet-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .buffet-card {
-            border: 2px solid var(--ink);
-            background: var(--paper);
-            overflow: hidden;
-        }
-
-        .buffet-picture {
-            position: relative;
-            aspect-ratio: 4 / 3;
-            background: var(--board);
-            overflow: hidden;
-            border-bottom: 2px solid var(--ink);
-        }
-
-        .buffet-picture > img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .buffet-picture .environment-placeholder {
-            height: 100%;
-            aspect-ratio: auto;
-        }
-
-        .buffet-picture .environment-placeholder img {
-            width: 85px;
-            height: auto;
-        }
-
-        .buffet-content {
-            padding: 22px;
-        }
-
-        .buffet-content h3 {
-            font-size: 24px;
-            font-weight: 900;
-            color: var(--deep);
-            margin: 8px 0 12px;
-        }
-
-        .buffet-content p {
-            font-size: 16px;
-            line-height: 1.9;
-            margin: 0;
-        }
-
-        .buffet-number {
-            color: var(--red);
-            font-size: 13px;
-            letter-spacing: 2px;
-            font-weight: 900;
-        }
-
-        /* 主食區 */
-        .staple-card {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            border: 2px solid var(--ink);
-            background: var(--paper);
-        }
-
-        .staple-card .buffet-picture {
-            border-bottom: 0;
-            border-right: 2px solid var(--ink);
-        }
-
-        .staple-card .buffet-content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 30px;
-        }
-
-        .staple-card h3 {
-            font-size: 30px;
-        }
-
-        /* 響應式設計 */
-        @media (max-width: 920px) {
-            .buffet-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 16px;
-            }
-        }
-
-        @media (max-width: 680px) {
-            .buffet-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .staple-card {
-                grid-template-columns: 1fr;
-            }
-
-            .staple-card .buffet-picture {
-                border-right: 0;
-                border-bottom: 2px solid var(--ink);
-            }
-
-            .staple-card .buffet-content {
-                padding: 20px;
-            }
-
-            .environment-placeholder {
-                aspect-ratio: 4 / 3;
-            }
-
-            .buffet-content {
-                padding: 18px;
-            }
-
-            .buffet-content h3 {
-                font-size: 22px;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -268,17 +96,17 @@
         <nav id="nav" aria-label="網站選單">
             <a href="index.html">首頁</a>
             <a href="menu.html">菜單</a>
+            <a href="environment.html" aria-current="page">店內環境</a>
             <a href="visit.html">怎麼來</a>
             <a href="pot.html" class="nav-sub">鍋品介紹</a>
             <a href="guide.html" class="nav-sub">吃鍋指南</a>
-            <a href="environment.html" class="nav-sub" aria-current="page">店內環境</a>
         </nav>
 
         <a class="header-cta"
            href="https://www.google.com/maps/dir/?api=1&amp;destination=23.5572127,120.472024"
            target="_blank"
            rel="noopener">
-            導航 <span aria-hidden="true">↗</span>
+            導航 <span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span>
         </a>
 
         <button class="hamburger"
@@ -308,6 +136,13 @@
 
     <section class="section menu-page environment-page">
         <div class="container">
+
+            <!-- notice-bar slot（臨時公告，預設註解、不啟用；以下僅註解模板，未填任何公告、未編造事實；無實際公告，不啟用 notice-bar）：
+              <aside class="notice-bar" role="status">
+                <svg class="notice-bar__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 3.2 17.6 16.4H2.4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8v3.6M10 13.9h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <p><strong>無已核實公告。</strong>（不填入未經確認公告文字；此為註解模板，未啟用。）</p>
+              </aside>
+            -->
 
             <!-- 分類捷徑 -->
             <nav class="menu-shortcut" aria-label="店內環境分類捷徑">
@@ -525,7 +360,7 @@
                         <span class="small-label">主食</span>
                         <h2>
                             王子麵＆白飯
-                            <span class="menu-badge">吃到飽</span>
+                            <span class="menu-badge">無限供應</span>
                         </h2>
                     </div>
                 </div>
@@ -603,53 +438,39 @@
 </main>
 
 <!-- 沿用原本網站頁尾樣式 -->
-<footer class="footer--deep">
-
-    <div class="container">
-        <div class="footer-grid">
-
-            <div class="footer-col footer-brand">
-                <a href="index.html" class="footer-logo">
-                    <img src="assets/mascot-hero-74.png"
-                         width="40"
-                         height="42"
-                         alt=""
-                         loading="lazy">
-                    鍋序
-                </a>
-
-                <p class="footer-tagline">
-                    好好吃一鍋，好好過一天。
-                </p>
-
-                <p class="footer-address">
-                    621 嘉義縣民雄鄉三興村神農路186巷2-7號
-                </p>
-
-                <p>
-                    <a href="tel:+88652722525">05-272-2525</a>
-                </p>
-            </div>
-
-            <div class="footer-col">
-                <nav class="footer-nav" aria-label="頁尾導覽">
-                    <a href="index.html">首頁</a>
-                    <a href="menu.html">菜單</a>
-                    <a href="visit.html">怎麼來</a>
-                    <a href="pot.html">鍋品介紹</a>
-                    <a href="guide.html">吃鍋指南</a>
-                    <a href="environment.html">店內環境</a>
-                </nav>
-            </div>
-
+<footer class="footer footer--deep"><div class="container">
+    <div class="footer-grid">
+        <div class="footer-col footer-brand">
+            <a href="index.html" class="footer-logo"><img src="assets/mascot-hero-74.png" srcset="assets/mascot-hero-74.png 74w, assets/mascot-hero-148.png 148w" sizes="40px" width="40" height="42" alt="" loading="lazy">鍋序</a>
+            <p class="footer-tagline">好好吃一鍋，好好過一天。</p>
+            <p class="footer-address">621 嘉義縣民雄鄉三興村神農路186巷2-7號</p>
+            <span class="footer-social"><a class="ig-qr" href="https://www.instagram.com/hot_pot_03_20/" target="_blank" rel="noopener" aria-label="掃描或點擊前往鍋序火鍋 Instagram（@hot_pot_03_20，另開新視窗）"><img src="assets/ig-qr.png" alt="鍋序火鍋 Instagram QR code（@hot_pot_03_20）" width="400" height="400" loading="lazy" decoding="async"></a><a class="ig-qr line-qr" href="https://lin.ee/pNhpsoc" target="_blank" rel="noopener" aria-label="掃描或點擊加入鍋序 LINE 好友（另開新視窗）"><img src="assets/line-qr.png" alt="鍋序 LINE 官方 QR code" width="360" height="360" loading="lazy" decoding="async"></a></span>
         </div>
-
-        <p class="footer-note">
-            © 鍋序 GUO XU HOT POT
-        </p>
+        <nav class="footer-col" aria-label="頁尾導覽">
+            <h2 class="footer-heading">快速導覽</h2>
+            <div class="footer-nav"><a href="index.html">首頁</a><a href="menu.html">菜單</a><a href="environment.html">店內環境</a><a href="visit.html">怎麼來</a><a href="pot.html" class="nav-sub">鍋品介紹</a><a href="guide.html" class="nav-sub">吃鍋指南</a></div>
+        </nav>
+        <div class="footer-col">
+            <h2 class="footer-heading">開鍋營業時間</h2>
+            <dl class="footer-hours">
+                <div><dt>平日（一至五）</dt><dd>17:00–21:30</dd></div>
+                <div class="is-sat"><dt>週六</dt><dd>11:00–21:30</dd></div>
+                <div><dt>週日</dt><dd>17:00–21:30</dd></div>
+            </dl>
+            <p class="footer-muted">週六全日供餐・唯一中午開鍋</p>
+            <p class="footer-muted">用餐 90 分鐘・免訂位・現場候位</p>
+        </div>
+        <div class="footer-col">
+            <h2 class="footer-heading">門市與停車</h2>
+            <p class="footer-phone">05-272-2525</p>
+            <p class="footer-muted">店旁公共開放停車場，機車汽車皆可，步行約 1 分鐘</p>
+        </div>
     </div>
-
-</footer>
+    <div class="footer-bottom">
+        <p class="footer-note">© 鍋序 GUO XU HOT POT</p>
+        <p class="footer-note">平日晚間 17:00–21:30，週六 11:00–21:30・<a class="ink-link" href="index.html#hours">營業時間</a>・<a class="ink-link" href="visit.html">怎麼來</a></p>
+    </div>
+</div></footer>
 
 <!-- 使用原本網站的 JavaScript -->
 <script src="script.js" defer></script>

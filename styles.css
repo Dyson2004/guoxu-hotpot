@@ -1629,3 +1629,199 @@ footer.footer--deep .footer-hours .is-sat dd{color:var(--yellow)}
 }
 .header nav a{min-width:44px;min-height:44px}
 .page-404 .footer-nav a{min-width:44px;min-height:44px}
+
+/* 店內環境專用樣式（自 environment.html 內嵌 <style> 移出；append-only，不改既有規則） */
+.environment-page .menu-block:first-of-type {
+    padding-top: 20px;
+}
+
+.environment-page .section-top {
+    margin-bottom: 24px;
+}
+
+.environment-intro {
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 0 0 24px;
+}
+
+/* 店內環境主照片 */
+.environment-photo {
+    margin: 0;
+    border: 2px solid var(--ink);
+    background: var(--board);
+    overflow: hidden;
+}
+
+.environment-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+/* 照片預留區 */
+.environment-placeholder {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 7;
+    background: var(--board);
+    color: var(--deep);
+    font-weight: 700;
+    gap: 12px;
+    padding: 24px;
+}
+
+.environment-placeholder::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed var(--dash);
+    pointer-events: none;
+}
+
+.environment-placeholder img {
+    width: 100px;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+/* 自助吧卡片 */
+.buffet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.buffet-card {
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    overflow: hidden;
+}
+
+.buffet-picture {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--board);
+    overflow: hidden;
+    border-bottom: 2px solid var(--ink);
+}
+
+.buffet-picture > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.buffet-picture .environment-placeholder {
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.buffet-picture .environment-placeholder img {
+    width: 85px;
+    height: auto;
+}
+
+.buffet-content {
+    padding: 22px;
+}
+
+.buffet-content h3 {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--deep);
+    margin: 8px 0 12px;
+}
+
+.buffet-content p {
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.buffet-number {
+    color: var(--red);
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 900;
+}
+
+/* 主食區 */
+.staple-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+}
+
+.staple-card .buffet-picture {
+    border-bottom: 0;
+    border-right: 2px solid var(--ink);
+}
+
+.staple-card .buffet-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px;
+}
+
+.staple-card h3 {
+    font-size: 30px;
+}
+
+/* 響應式設計 */
+@media (max-width: 920px) {
+    .buffet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 680px) {
+    .buffet-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .staple-card {
+        grid-template-columns: 1fr;
+    }
+
+    .staple-card .buffet-picture {
+        border-right: 0;
+        border-bottom: 2px solid var(--ink);
+    }
+
+    .staple-card .buffet-content {
+        padding: 20px;
+    }
+
+    .environment-placeholder {
+        aspect-ratio: 4 / 3;
+    }
+
+    .buffet-content {
+        padding: 18px;
+    }
+
+    .buffet-content h3 {
+        font-size: 22px;
+    }
+}
+
+/* 2026-12-03 WCAG 2.2 AA（visit.html 限）：
+   1) .map-plaque 對比 4.3→≥4.5：移除漸層最暗一端 --map-brass-lo，最差停色改為 --map-brass（保留漸層、保留 --map-*、不新增 hex、不動 .map-studio）。
+   2) 功能性文字 9px/10px→≥11px：.shop-tag／.campus-tag／.map-caption（不動 header/footer）。
+   append-only，不改前段、不重排。 */
+.map-plaque{background:linear-gradient(180deg,var(--map-brass-hi),var(--map-brass))}
+.shop-tag{font-size:11px}
+.campus-tag{font-size:11px}
+.map-caption{font-size:11px}
+/* 2026-12-03 WCAG 2.2 AA（visit.html 限，nested-card 展平）：.park-tag 已在 .map-window 內，移除其本身卡片化（border/陰影/背景），文字改落在 .map-window 的 --map-paper 上（對比足夠），保留定位、字級、--map-* 與 .map-studio。append-only。 */
+.park-tag{border:0;box-shadow:none;background:transparent}
