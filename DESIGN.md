@@ -553,3 +553,61 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 ### 本輪不變與驗證界線
 - h1／title／meta／og／JSON-LD 保持 16 種（本輪未動）；menu-shortcut 保持「經典 5 鍋／特色 8 鍋／素食 3 鍋」；頁尾 footer 與 head 保持本地版本；`AGENTS.md` 素食照片規則已同步。
 - **no CDP、no rendered-diff claim、no test**；`sitemap.xml` 未 bump；不 commit、不 push。
+
+## 2026-12-03 登記：文案以遠端 origin/main 為底，鍋數維持 16 種（特色 8 鍋）
+
+本輪只改文案與 meta／`<title>`／JSON-LD `dateModified`／頁尾「資訊更新」與 `sitemap.xml` 三筆 `lastmod`；**不動價格、營業時間、地址、電話、共鍋費**，**不動 `script.js`／`styles.css`／`PRODUCT.md`／`AGENTS.md`／`assets/`／`404.html`**；**不新增童心椰奶鍋、叛逆不乖鍋**（遠端有 18 種／特色 10 鍋版本，已決：現站 16 鍋，依 PRODUCT.md §88「現站 16 鍋」）。**no CDP、no commit、no push**。
+
+### index.html
+- `<title>` → `鍋序｜民雄中正大學旁平價個人小火鍋，中正大學附近美食推薦`（遠端版，含「中正大學附近美食推薦」關鍵字）
+- meta description → `尋找中正大學附近美食？「鍋序」提供170元起的平價小火鍋，包含16種湯底與素食鍋物。適合一個人用餐或聚餐，店旁附設停車場，步行約 1 分鐘。`（遠端文案、18→16 種）
+- `og:description`、JSON-LD `description`：本地已是 16 種版本，與目標一致，未改動
+- `<h1>` → `鍋序 民雄中正大學旁的個人小火鍋`（遠端版，去掉「民雄」與「中正大學」之間的空格差異）
+- 菜單段落兩句 → `經典、特色到素食火鍋，16 種鍋物全部透明標價。`／`還能自己選肉、加肉，高CP值價格全寫在表上。`（遠端文案、18→16 種）
+- 營業段句子 → `平日只有晚上開鍋；星期六是唯一中午吃得到的一天，假日聚餐別錯過。`（遠端句，修掉遠端原句結尾重複的句號「錯過。。」為單一句號；保留 `<strong>` 包覆）
+- about 段 → `鍋序是民雄中正大學旁的平價小火鍋。一個人 170 元起，多數 190，16 種鍋物、3 款素食同價 190——不用揪團。`（遠端版；「個人小火鍋」→「平價小火鍋」）
+- hero-ribbon 第 2 格、pots 導語、photo-note 已是 16，不動
+- JSON-LD `dateModified` 2026-11-30 → 2026-12-03；頁尾「資訊更新」2026-11-30 → 2026-12-03
+
+### menu.html
+- `<h1>` → `菜單價目｜鍋序火鍋完整價位表 <span class="nowrap">16 種鍋物</span>`（遠端版；`nowrap` 包裝保留，16 種）
+- `<title>` → `菜單與價目｜鍋序 — 民雄平價個人小火鍋 170 元起，含素食`（遠端版）
+- meta description → `170 元起，16 種鍋物中多數是 190。內用與火鍋外帶同價，換牛肉或羊肉 +10、加肉 +30。`（遠端版）
+- `og:description` 本地已是 16 種，不動
+- **不**恢復童心椰奶鍋／叛逆不乖鍋兩列；**保留**「內用自助吧無限享用（外帶不提供，品項以現場供應為準），內容見店內環境與自助吧。」用餐須知
+- JSON-LD `dateModified`、頁尾「資訊更新」→ 2026-12-03
+
+### environment.html
+- 主食卡 `<span class="menu-badge">` `無限供應` → `吃到飽`（依遠端改回；僅此 badge 文字改動）
+- alt 文字（王子麵…吃到飽）、h3「主食無限供應」、meta description 不動；`#info` 內用資訊整段與捷徑第 4 項保留
+- 本頁無 JSON-LD `dateModified`、頁尾無「資訊更新」字樣，無可 bump 項
+
+### pot.html
+- 導言 → `鍋序火鍋（GUO XU HOT POT）開在嘉義縣民雄鄉、中正大學旁，做的是一個人也吃得舒舒服服的平價火鍋。這一頁詳細介紹 16 種湯底與鍋物，實際風味以店家現煮為準。`（遠端版、17→16；保留 `<strong>實際風味以店家現煮為準</strong>`）
+- 錯字修正：`獨具特化` → `獨具特色`（該錯字由 2026-12-03 commit 46092ad 引入）
+- 素食田園番茄鍋 lede：`不分選肉，不加肉` → `不分選肉、不加肉`
+- `<title>` → `鍋品介紹｜鍋序 16 種湯底與鍋物一覽 — 民雄火鍋推薦`（遠端版、17→16）
+- meta description → `鍋序火鍋提供16種特色鍋物，包含經典原味、沙茶、麻辣、海鮮、黃金南瓜、養身藥膳、香醇牛奶及素食鍋物。嘉義民雄中正大學旁的平價個人小火鍋，內用自助吧無限享用。`（遠端文案、17→16）
+- `og:title` 本地已是 `鍋序鍋品介紹｜16 種鍋物一鍋一則說分明`，不動；`og:description` → `探索鍋序16種經典、特色與素食鍋物，找尋屬於自己的暖心滋味。逐項價格請看菜單頁。`（遠端版、17→16）
+- h1、「16 種」、菜單捷徑、素食兩張風味示意圖、section-top 三段 `<p>` 不動（已是目標狀態）
+- JSON-LD `dateModified`、頁尾「資訊更新」→ 2026-12-03
+
+### guide.html
+- `<title>` → `吃鍋指南｜鍋序火鍋攻略 — 民雄平價火鍋價位、時段與停車`（遠端版）
+- 正文 `價位、分區、營業時段、停車` → `價位、分區、營業時間、停車`
+- 保留本地 meta description／og:title／og:description（遠端這些是空的，不可刪）
+- 保留本地「內用有自助吧嗎？」FAQ
+- JSON-LD `dateModified`、頁尾「資訊更新」→ 2026-12-03
+
+### visit.html
+- `<title>` → `怎麼來｜店址與旁附停車場資訊`
+- meta description → `鍋序怎麼去：店在嘉義縣民雄鄉、中正大學旁，店旁即有公共開放停車場，機車與汽車皆可停放，步行約 1 分鐘。平日晚間 17:00–21:30 營業，週六中午 11:00–21:30。`（遠端 origin/main 原文）
+- 正文完全不動；`dateModified`、頁尾「資訊更新」、`sitemap.xml` lastmod 皆不動（本頁只改 meta／title）→ `lastmod` 維持 2026-11-30
+
+### sitemap.xml
+- `index.html`、`menu.html`、`guide.html` 三筆 `<lastmod>` 2026-11-30 → 2026-12-03
+- `pot.html`／`environment.html` 已是 2026-12-03，不動；`visit.html` 維持 2026-11-30
+
+### 本輪不變與驗證界線
+- 價格、營業時間、地址、電話、共鍋費、`script.js`、`styles.css`、`PRODUCT.md`、`AGENTS.md`、`assets/`、`404.html` 一律未動；不新增童心椰奶鍋／叛逆不乖鍋；menu 仍不含此二鍋（依 PRODUCT.md §88「現站 16 鍋」）。
+- **no CDP、no rendered-diff claim、no test**；未 commit、未 push；DESIGN.md 本節為 append-only 追加。
