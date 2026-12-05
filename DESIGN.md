@@ -611,3 +611,56 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 ### 本輪不變與驗證界線
 - 價格、營業時間、地址、電話、共鍋費、`script.js`、`styles.css`、`PRODUCT.md`、`AGENTS.md`、`assets/`、`404.html` 一律未動；不新增童心椰奶鍋／叛逆不乖鍋；menu 仍不含此二鍋（依 PRODUCT.md §88「現站 16 鍋」）。
 - **no CDP、no rendered-diff claim、no test**；未 commit、未 push；DESIGN.md 本節為 append-only 追加。
+
+## 2026-12-05 登記：Google Tag Manager full snippet KEEP + UPDATE_DOCS
+
+- **GTM KEEP，不是 REMOVE/MINIMAL_KEEP**：7 頁（`index.html`、`menu.html`、`environment.html`、`pot.html`、`guide.html`、`visit.html`、`404.html`）皆保留 Google Tag Manager `GTM-PHSNV5QQ`，改為官方完整片段；不改 container ID；不發明 `G-...`。
+- `<head>` 內放 `<!-- Google Tag Manager -->` + `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PHSNV5QQ');</script>` + `<!-- End Google Tag Manager -->`；移除舊半套 `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}` 與 `gtag('js', new Date());`。
+- `<body...>` 後立即 `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PHSNV5QQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`；`style="display:none;visibility:hidden"` is official noscript, not repo styling redesign；no `@import`；noscript 不影響 `.js` gate、`script.js`、no-JS readable。
+- no `gtag('config','G-*')` unless user supplies `G-*`; no invented `G-*`; no secret；如需 GA `gtag config`, 先回報等用戶提供 `G-*`。
+- `404` 仍 no `script.js`, `noindex,follow` unaffected；6 頁 `.js` inline 與 `visit.html` map gate unaffected；`script.js`／`styles.css`／`sitemap.xml`／`robots.txt`／`assets` unaffected；no CDP、no headless Chrome、no 進階量測、no npm、no commit、no push。
+- 文件：`PRODUCT.md §7` 外部依賴 add **Google Tag Manager (`GTM-PHSNV5QQ`) on all 7 pages; no `gtag('config','G-*')` unless user supplies `G-*`; no other external**, keep Google Fonts + Maps；`AGENTS.md` note GTM full snippet + no-JS + `404`, no `G-*`, `noindex`, `script.js`, styles unaffected, see `PRODUCT.md §7`; `DESIGN.md` append-only no reorder；`PRODUCT.md §8`/`§88` not relevant; `PRODUCT.md §3.7` doesn't exist; `PRODUCT.md §88` → `PRODUCT.md §5 第 88 行` if encountered.
+
+## 2026-12-05 登記：Batch 1（GTM 之後的文件與 sitemap 對齊，append-only）
+
+本節 **append-only** 追加於上一節 GTM 登記之後，不重排、不改寫既有登記。GTM 已是本批 **#1** 並先行登記（見上一節「2026-12-05 登記：Google Tag Manager full snippet KEEP + UPDATE_DOCS」），與 `PRODUCT.md §7` 的對應亦在上一節寫明，本節只補 Batch 1 其餘實際現況，不重複宣稱 GTM 為本節新增。既有合法引用章節為 `PRODUCT.md §5`、`§6`、`§7`、`§8`、`§3.1`、`§3.2`、`§2`；本節不新增店家事實，僅登記程式、圖檔與 sitemap 現況；鍋數陳述如需引用，以 `PRODUCT.md §5 第 88 行` 為準。
+
+### 各頁實際變更（Batch 1，GTM 全 7 頁完整片段除外另見上一節 #1）
+
+- **`visit.html`**：`<title>` 改為「怎麼來｜中正大學附近火鍋，店旁停車場｜民雄火鍋怎麼去」，另有 GTM head 片段與 body 後 GTM `<noscript>`；正文未改。`dateModified`、頁尾「資訊更新」、sitemap `lastmod` 維持 2026-11-30（title／meta 類變更不 bump）。Inline 姿態不得概述為「無 inline」：本站內有 `.js` inline、GTM inline 與 `style=`（GTM `<noscript>` iframe）例外，另有 `visit.html` 地圖閘門 inline script 與其 `<noscript>` 替代導覽。
+- **`index.html`**：meta description 改寫，另有 GTM；`dateModified`、頁尾「資訊更新」、sitemap `lastmod` 維持 2026-12-03（meta-only 不 bump）。
+- **`menu.html`**：補 `og:image:type`；海鮮拼盤列名改「超值海鮮拼盤」；漢堡按鈕補 `type="button"`（U1）；JSON-LD `dateModified` → 2026-12-05、頁尾 `.footer-note`「資訊更新」→ 2026-12-05、sitemap `lastmod` 同步 2026-12-05。
+- **`pot.html`**：`<title>` 用語改「鍋物一覽」；補 `og:image:type`；導言去掉「湯底與」與 `<strong>` 包覆；漢堡按鈕補 `type="button"`（U1）；牛奶鍋照片改 `<picture>`（見 assets 節）；JSON-LD `dateModified` → 2026-12-05、頁尾 `.footer-note`「資訊更新」→ 2026-12-05、sitemap `lastmod` 同步 2026-12-05。
+- **`guide.html`**：僅 GTM head 片段與 body 後 `<noscript>` 變更；title／meta／`dateModified`（2026-12-03）／頁尾「資訊更新」／sitemap `lastmod` 皆不動、不 bump。
+- **`environment.html`**：新增 `robots` meta；meta／`og:description` 用語調整；補 `og:image:type`／`width`／`height`／`alt`；營業晶片補 sr-only「看完整營業時間」；漢堡按鈕補 `type="button"`（U1）；用餐空間大圖、自助吧 5 卡與主食卡改 `<picture>` WebP `<source>`＋JPG `<img>`（`srcset`／`sizes` 與改版前同組）；主食卡 alt 改寫；頁尾 `.footer-note` 新增「資訊更新：2026-12-05」。本頁 JSON-LD **無 `dateModified`**，無可同步欄位；sitemap `lastmod` → 2026-12-05。本頁無頁內 inline `<style>` 區塊、無頁面專屬 `style=`，樣式只來自共用 `styles.css`（全 7 頁 GTM `<noscript>` iframe 的官方 `style="display:none;visibility:hidden"` 屬 GTM 例外，不計頁面樣式）。
+
+### U1／U2／U4／A2（no U3）與 CSS append-only
+
+- **U1 `type=button`**：漢堡按鈕補 `type="button"`，現況見於 `menu.html`／`pot.html`／`environment.html`／`visit.html` 四頁；不宣稱未見於其餘頁面者已補。
+- **U2**：`styles.css` 檔尾 append-only 追加的兩組規則——`@media (prefers-reduced-motion: reduce){.faq-item summary{transition:none}}`（`.faq`）與 `.buffet-picture picture{display:block;width:100%;height:100%}`、`.buffet-picture picture>img{width:100%;height:100%;object-fit:cover}`（供 environment 新增的 `<picture>` 撐滿 `.buffet-picture`）。
+- **U4**：`.hero .hero-left > p:not(.hero-tag-lead){font-weight:400}`；未引入 `font-weight:500`。
+- **no U3**：本批無 U3 已完成項，不把 U3 登記為落地；hero 段落字重實際為 U4 的 400。
+- CSS 紀律不變：檔尾按日期/批次追加、**不改舊規則、不重排**、不新增色票／斷點／token；字重仍只用既有字型體系，無 `font-weight:500`。
+
+### Assets：`pot-milk` 與 `guoxu` 系列（A2）
+
+- **`pot-milk-{400,800}`**：新增 `pot-milk-400.webp`（21,746 bytes）／`pot-milk-800.webp`（52,598 bytes），既有 JPG 重壓為 29,538／84,422 bytes；`pot.html` 牛奶鍋卡改 `<picture>` 先給 WebP `<source>`、JPG `<img>` fallback，`srcset`／`sizes` 不變，`width`／`height` 改 800×600。
+- **`guoxu` 系列**：`guoxu-hotpot-spacious-seating-{400,800}` 與自助吧 `guoxu-buffet-{drinks,seasonal-fruit,egg-pudding,mimei-ice-cream,sweet-potato-chips,noodles-rice}-{400,800}` 新增同名 `.webp`，既有 JPG 全數重壓；`environment.html` 對應圖改 `<picture>` WebP＋JPG，`srcset`／`sizes` 與改版前同組、不變。
+- **已登記 >90KB 例外（單檔）**：`guoxu-buffet-drinks-800.jpg` 實際 **112,058 bytes**，超過單檔 ≤90KB 上限，登記為例外並保留；本批**未新增 600w**，既有 400w／800w `srcset` 與 `sizes` 不變。其 WebP `guoxu-buffet-drinks-800.webp` 為 **89,172 bytes**，在 ≤90KB 內、非例外。其餘 `guoxu`／`pot-milk` JPG 本批重壓後均在上限內。
+
+### sitemap.xml（本批結尾同步）
+
+- Bump 至 **2026-12-05** 三筆：`menu.html`（`dateModified`＋`.footer-note`＋`lastmod` 同步）、`pot.html`（同上三同步）、`environment.html`（無 `dateModified`，僅 `.footer-note`＋`lastmod`）。
+- 不 bump：`index.html`（meta-only＋GTM，維持 2026-12-03）、`guide.html`（維持 2026-12-03）、`visit.html`（title 變更屬 meta 類，維持 2026-11-30）；`404.html` 為 `noindex,follow`、不在 sitemap。
+
+### 本輪不變與驗證界線
+
+- 本文件登記時點 Batch 1 程式與圖檔已在 working tree；本次文件同步僅改 `sitemap.xml`、`AGENTS.md`、`DESIGN.md`，未改 HTML／`styles.css`／`script.js`／assets／`PRODUCT.md`。
+- **no rendered claim**（no rendered-diff、無視覺渲染結論）、**no tests**、**no CDP**（未開 headless Chrome／進階量測），僅靜態比對 diff 與檔案大小；**no commit、no push**。
+
+## 2026-12-05 addendum：guide／visit 補登（append-only）
+
+- `guide` 完整範圍為 #6：GTM + `og:image:type` + `type=button` + JSON-LD `營業時段→營業時間`，no `lastmod`。上一節 Batch 1 的 `guide.html` 條目僅記 GTM（GTM-only）**不完整**；依 append-only 不改寫舊條目，在此補登實際現況：`guide.html` 除 GTM 外，另有 `og:image:type`、hamburger `type="button"`（U1）、JSON-LD `name` 的「營業時段→營業時間」；`visit.html` 另有 `og:image:type`。`guide` + `visit` 兩頁的 `og:image-type` 已補（即 `og:image:type`，`content="image/jpeg"`，緊接 `og:image` 之後）。
+- 本次補登不 bump：`guide.html`／`visit.html` 皆 **no `lastmod`**（`visit` 維持 2026-11-30），no `dateModified` 變更、no `.footer-note` 變更；no `PRODUCT.md`、no `styles.css`、no `script.js`、no `sitemap.xml` 變更。
+- U1 `type="button"` 範圍：U1 six pages `index.html`／`menu.html`／`environment.html`／`pot.html`／`guide.html`／`visit.html`；`404.html` no hamburger。
+- **no rendered** claim（no rendered-diff、無視覺渲染結論）、no tests；本次僅 `DESIGN.md` append-only 追加，不重排、不刪改舊條目，未 commit、未 push。

@@ -1829,3 +1829,7 @@ footer.footer--deep .footer-hours .is-sat dd{color:var(--yellow)}
 footer.footer--deep .footer-nav{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-flow:column;gap:0 12px}
 /* 2026-12-03 深色頁尾快速導覽：補明確 3 列，避免 column flow 另開新欄變成 6 欄 1 列 */
 footer.footer--deep .footer-nav{grid-template-rows:repeat(3,min-content)}
+@media (prefers-reduced-motion: reduce){.faq-item summary{transition:none}}
+.buffet-picture picture{display:block;width:100%;height:100%}
+.buffet-picture picture>img{width:100%;height:100%;object-fit:cover}
+.hero .hero-left > p:not(.hero-tag-lead){font-weight:400}

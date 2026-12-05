@@ -113,9 +113,9 @@ web
 | 價格與 JS | 菜單頁完全沒有價格 JS：價目表是純 HTML，關閉 JS 也能完整閱讀 |
 | JSON-LD | 只放 `priceRange`，**不逐項列 MenuItem**（避免出現第二份價格清單） |
 | 營業時間 | JSON-LD 逐日分開寫，不可用一句 `17:00-21:30` 打天下 |
-| 共用 JS | 漢堡選單、營業狀態（`HOURS`）、scroll-spy（含 menu/guide/pot 分類捷徑）都在 `script.js`（單一真相，改時間改這一個檔）；只剩 `visit.html` 的地圖載入閘門是頁內 inline |
+| 共用 JS | 漢堡選單、營業狀態（`HOURS`）、scroll-spy（含 menu/guide/pot 分類捷徑）都在 `script.js`（單一真相，改時間改這一個檔；`script.js` unaffected）；Google Tag Manager full snippet 另以 inline 全 7 頁載入，不寫入 `script.js`；`visit.html` 的地圖載入閘門是站內頁內 inline |
 | 字型 | Noto Sans TC，僅 400／700／900 三種字重 |
-| 外部依賴 | 只有 Google Fonts 與 Google Maps iframe（皆有 `loading="lazy"`；地圖 iframe 由點按「看地圖」才注入，本身也帶 `loading="lazy"`）；2026-11-13 LINE 綠按鈕退役後，站內無任何第三方熱連結圖 |
+| 外部依賴 | Google Fonts + Google Maps iframe（皆有 `loading="lazy"`；地圖 iframe 由點按「看地圖」才注入，本身也帶 `loading="lazy"`） + **Google Tag Manager (`GTM-PHSNV5QQ`) on all 7 pages; no `gtag('config','G-*')` unless user supplies `G-*`; no other external**；2026-11-13 LINE 綠按鈕退役後，站內無任何第三方熱連結圖 |
 | 圖片 | 一律給 `width`／`height`，首屏吉祥物 `fetchpriority="high"`，其餘 `loading="lazy"`；所有圖檔集中在 `assets/` |
 | 網址 | 正式站 `https://guoxuhotpot.github.io/guoxu-hotpot/`；若換自訂網域，需同步 `canonical`／`og:url`／`og:image`／`sitemap.xml`／JSON-LD 的 `url` 與 `hasMenu` |
 - IG 與 LINE 官方 QR 圖按鈕（assets/ig-qr.png、assets/line-qr.png，皆官方素材、用戶裁決；scdn.line-apps.com 綠按鈕已退役）為全站唯二外部品牌素材例外（2026-11-13 用戶裁決＋改版）；其他顏色仍只取 styles.css :root。JSON-LD sameAs=[IG, LINE]。
