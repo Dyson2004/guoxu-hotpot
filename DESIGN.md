@@ -664,3 +664,82 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 - 本次補登不 bump：`guide.html`／`visit.html` 皆 **no `lastmod`**（`visit` 維持 2026-11-30），no `dateModified` 變更、no `.footer-note` 變更；no `PRODUCT.md`、no `styles.css`、no `script.js`、no `sitemap.xml` 變更。
 - U1 `type="button"` 範圍：U1 six pages `index.html`／`menu.html`／`environment.html`／`pot.html`／`guide.html`／`visit.html`；`404.html` no hamburger。
 - **no rendered** claim（no rendered-diff、無視覺渲染結論）、no tests；本次僅 `DESIGN.md` append-only 追加，不重排、不刪改舊條目，未 commit、未 push。
+
+## 2026-12-06 登記：English pages 加入後頁面計數校正（append-only）
+
+本節以 append-only 追加，不改寫、不重排既有登記：既有各 dated 登記（2026-11-13 營業狀態徽章、2026-11-24、2026-11-30、2026-12-01、2026-12-03、2026-12-05 GTM 與 Batch 1 等）中「6 頁／7 頁／7 檔」等計數為**當時**中文 6 頁（＋404）狀態的歷史紀錄，保留作歷史；自本節起，現況真值以本節為準。本節僅校正文件計數與中英同步清單的對應位置，未改商家事實、未改 HTML／CSS／JS／`sitemap.xml`、未 bump 任何 `lastmod`。
+
+- **頁面總數**：12 production language pages＝中文 6（`index.html`／`menu.html`／`environment.html`／`pot.html`／`guide.html`／`visit.html`）＋英文 6（`index-en.html`／`menu-en.html`／`environment-en.html`／`pot-en.html`／`guide-en.html`／`visit-en.html`）；另加 `404.html`（zh-only、簡化頁、`noindex,follow`、無 `script.js`／`script-en.js`、有 GTM、不進 sitemap）共 **13 頁**。根目錄 `google371311c1ce0371c1.html` 為站點驗證檔，不計 production 頁、不入 sitemap。
+- **共用機制計數**：`.js` gate 12 production pages（404 無 `.js` gate）；Google Tag Manager 官方完整片段 **13 頁**（12 production＋404），無 `gtag(`、未發明 `G-*`；`canonical`／`og:url`／`og:image`／`twitter:card`／reciprocal `hreflang`／`aria-current="page"`／語言切換連結存在性 各 12 production pages；`theme-color`（`#8e2428`）12 production（＋404 共 13 檔）。
+- **頁尾計數**：`footer.footer--deep` 12 production pages（404 維持簡化紙白頁尾）；`.footer-nav` 共 13 檔（12 production＋404）、每檔 6 連結；`.footer-hours` 12 production（404 無此欄）；footer IG→LINE 順序 12 production 一致（404 無社群）。
+- **JSON-LD／sitemap 計數**：JSON-LD 可解析、`priceRange` 8 production pages（中英 index／menu／pot／guide），只放 `priceRange`、不逐項列 MenuItem；`telephone` 10 production（environment 中英兩頁除外）；`dateModified` 10 production（同樣排除 environment 中英兩頁，本輪不改）；營業時間週六單獨一條、Mon–Fri＋Sun 現況分組，本節不改 JSON-LD 結構。`sitemap.xml` **12 筆** production URLs（`lastmod` 12 筆），不含 404 與驗證檔；本輪純文件校正不 bump `lastmod`。
+- **scripts／notice-bar／同步位置**：中文頁載 `script.js`、英文頁載 `script-en.js`，兩份 `HOURS` 目前同值但為兩份副本，改時間與 `data-mobile` 短句須中英兩檔同步（是否收斂單一真相未決，本節不裁決）；`notice-bar` 中文 6 頁有註解公告位、英文 6 頁目前無，本輪不新增。價格、營業時間、電話／IG／LINE、鍋數、自助吧的中英同步位置見 `PRODUCT.md` §3／§4／§5／§7／§9 與 `AGENTS.md`「改資料的連動清單」（含英文頁 `index-en`／`menu-en`／`pot-en`／`guide-en` 的價格字串查核範圍、`index-en`／`visit-en`／`guide-en`＋`script-en.js`＋英文頁尾的營業時間、英文鍋數寫法 `16 total including 3 vegetarian`／`16 soup bases including 3 ...`）。
+- **明確不裁決（留待後續專門登記）**：本節**不**登記 `.lang-switch` 的完整視覺規格，**不**宣稱 `styles.css` 檔尾的 1200px media 為已登記斷點；本站斷點仍只 1100／920／680px，本節不新增斷點、不改 CSS。`.map-studio` 例外不變（`visit.html`／`visit-en.html`），`--map-*` 出了 `.map-studio` 不得使用。
+
+## 2026-12-06 登記：921–1200 header open-now 狀態晶片 1200px 例外（不改 CSS）
+
+本節以 append-only 追加於上述 2026-12-06 計數校正節之後，不改寫、不重排舊登記。本節僅登記 `styles.css` 檔尾既有 1200px media 為例外，不將 1200px 列為基礎斷點；本站基礎斷點仍只 1100／920／680px（桌機側以 `min-width:921px` 表示 >920px）。上一節當時「不宣稱 1200px media 為已登記斷點」的歷史文字保留不動，本節為其後續專門登記。
+
+- **使用者裁決**：登記 1200px 例外，不改 CSS。本次不是 `1200→1100`，不新增 query、不移除 query、不改 breakpoint 基礎 1100／920／680px、不改 `styles.css`。
+- **既有精確 query 與 declarations**（`styles.css` 檔尾，921px–1200px）：
+
+  ```css
+  @media (min-width: 921px) and (max-width: 1200px) {
+    .header .open-now--head {
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+  ```
+
+- **作用範圍**：921px–1200px 內只影響 `.header .open-now--head`（`max-width: 220px`、`overflow: hidden`、`text-overflow: ellipsis`、`white-space: nowrap`）；≤920px 與 >1200px 不受這段 query 影響；本段未直接作用於 `.lang-switch`，亦未改變 sr-only／`data-mobile` 機制。
+- **append-only 紀律**：本次未改 `styles.css`、未改舊 `DESIGN.md` 段落、未新增真正的 CSS query，只登記既有 query 的例外；如之後要調整此段，只能 append-only 追加，並另案授權與量測，不得改寫舊規則、不得重排。
+- **驗證界線**：**no rendered claim**、not measured；本次無 rendered／screenshot／CDP／headless 驗證，不宣稱視覺通過，亦不宣稱實際溢出狀況已驗證。
+- **分開未決**：`.lang-switch` 的完整視覺規格仍分開未決、不在本節裁決（不做 T9）；`.map-studio` 例外與本節不相關，維持不變。
+
+## 2026-12-06 登記：HOURS 兩份副本，只文件不重構
+
+本節以 append-only 追加於上述 2026-12-06 1200px 例外節之後，不改寫、不重排既有登記。上一節計數校正中關於收斂與否的未決文字僅為該節當時的歷史文字，保留不動；自本節起，`HOURS` 現行政策以下述本節為準。
+
+- **使用者裁決**：`HOURS` 只做文件登記，不重構／不收斂為單一真相、不去重，無去重計畫。本次不改 JS、不改營業時間、不改 no-JS／static、不改 HTML／CSS／sitemap。
+- **現況證據（兩份同值副本）**：`script.js:69` 的 `HOURS` 與 `script-en.js:68` 的 `HOURS` 完全相同，均為週日與週一至週五 17:00–21:30、週六 11:00–21:30；平日無午間時段，不靜默改時。兩檔檔頭註解稱 single source of truth／單一真相，但程式現況是中英兩份副本，文件真值以兩份副本登記為準，不宣稱 `HOURS` 僅存於中文那一支。
+- **兩支共備的四行為**：漢堡選單、`.open-now` 營業狀態（`Asia/Taipei`、取不到時區保留 HTML 靜態字）、分類捷徑 scroll-spy、營業表「今天」列，中英兩支皆備；`data-mobile` 中文由 `script.js`、英文由 `script-en.js` 寫入；關 JS 時靜態字串、時刻表與 nav 扁平清單仍可讀（no-JS readable），本次不改此設計。
+- **改時間同步**：須 `script.js`＋`script-en.js`＋靜態字串＋中英 `data-mobile`＋footer（`.footer-note`／`.footer-hours`）／hours 表與 JSON-LD `openingHoursSpecification` 同步；權威同步清單見 `PRODUCT.md` §4 第 5 點與 §7「共用 JS」列，以及 `AGENTS.md`「`script.js`／`script-en.js` 與刻意的免 JS 設計」、「改資料的連動清單」營業時間列與詞彙表 `HOURS`。
+- **驗證界線**：本登記僅改文件文字，不宣稱任何 CSS 變更、JS 變更或 rendered／視覺結果；不改 `script.js`／`script-en.js`、`styles.css`、`sitemap.xml` 或任何頁面 JSON-LD，營業時間數值不變。
+
+## 2026-12-06 登記：`.lang-switch` 語言切換、English pages 與 `script-en.js`
+
+本節以 append-only 追加於上述 2026-12-06 HOURS 節之後，不改寫、不重排既有登記。前節計數校正中「不登記 `.lang-switch` 完整視覺規格」與 1200px 例外節中「`.lang-switch` 分開未決」的文字，僅為各該節當時的歷史文字，保留不動；自本節起，`.lang-switch`、English pages 導覽與 `script-en.js` 的現行登記以本節為準。本節不改 CSS、JS、HTML 或 `sitemap.xml`，不新增店家事實，不改營業時間與價格。
+
+### `.lang-switch` DOM、狀態與既有 CSS 登記邊界
+
+- **DOM 與文字**：12 production pages 各有一個 `.lang-switch`，位於 `.header nav` 內，形式為 `.header nav a.lang-switch` 的一般 `<a>` 連結；中文頁文字為 `EN`（`lang="en"`、`aria-label="Switch to English version"`），連到對應 `-en.html` 英文頁；英文頁文字為 `中文`（`lang="zh-Hant"`、`aria-label="切換至繁體中文版"`），連到對應中文頁。連結為 reciprocal 對應頁，不是語言首頁總入口。
+- **既有樣式來源**：本節只登記 `styles.css` 檔尾既有 `.header nav a.lang-switch` 規則，不新增色票、hex、token 或斷點。既有預設狀態使用 `var(--yellow)` 底、`var(--deep)` 字、`2px solid var(--ink)` 邊、`var(--shadow-1)` 硬陰影與字重 900，並以 `white-space: nowrap`、`flex-shrink: 0` 避免語言切換被擠成直行；`hover` 與 `focus-visible` 共用同一組狀態，改為 `var(--red)` 底、`var(--on-red)` 字與 `border-color: var(--ink)`。本節不杜撰未見於該規則的 `:active`、位移或像素規格，不改動既有宣告。
+- **無障礙與免 JS**：`.lang-switch` 是普通錨點，不依賴 JS、不是 `.js` gate 控制的漢堡專屬元素，也未登記為 mobile-only hidden；關 JS 時仍隨頁首導覽以扁平清單出現並可點。`forced-colors` 方面，本節不新增 `.lang-switch` 專屬覆寫、不宣稱專屬補丁；既有 `.header nav a[aria-current="page"]` 等 forced-colors 非顏色線索保留不動，未來若需專屬處理須另案 append-only 登記。**no rendered claim**、not measured（無渲染、截圖、CDP 或量測結論）。
+
+### 12 production pages、hreflang 與 locale
+
+- **頁面範圍**：中文 6 頁（`index.html`／`menu.html`／`environment.html`／`pot.html`／`guide.html`／`visit.html`）各有一個 `.lang-switch` 且載 `script.js`；英文 6 頁（`index-en.html`／`menu-en.html`／`environment-en.html`／`pot-en.html`／`guide-en.html`／`visit-en.html`）各有一個且載 `script-en.js`；`404.html` 無 `.lang-switch`、無 `.js` gate、無 `script.js`／`script-en.js`，維持不變。
+- **語言標記**：中文頁 `lang="zh-Hant"`、英文頁 `lang="en"`；12 production pages 皆有 reciprocal `hreflang`（`zh-Hant`／`en`／`x-default`），`x-default` 指向中文對應頁；英文頁 `og:locale` 為 `en_US`、中文頁為 `zh_TW`；每頁 `canonical` 指向自己，現行頁導覽另以 `aria-current="page"` 標示（與 `.lang-switch` 本身不同，不混用）。
+- **sitemap 界線**：英文 6 頁已在 `sitemap.xml` 的 12 production URLs 內（見 2026-12-06 計數校正節），本節僅交叉引用，不改 SEO 欄位、不 bump `lastmod`、不改 `sitemap.xml`。
+
+### `script-en.js` 行為（與 `script.js` 對應四行為）
+
+- **四項共備行為**：`script-en.js` 與 `script.js` 對應四件事——漢堡選單（`aria-expanded`／Esc／`focusout`／點外面關閉）、`.open-now` 營業狀態、分類捷徑 scroll-spy、營業表「今天」列；英文頁的 `.js` gate、關 JS 時 nav 扁平清單可讀與靜態字串可讀設計不變。
+- **營業狀態與 `data-mobile`**：英文版 `HOURS` 位於 `script-en.js:68`，以 `Asia/Taipei` 判斷，取不到時區時在 `catch` 返回並保留 HTML 靜態字；英文短句由 `script-en.js` 寫入 `data-mobile`。此處僅交叉引用上一節 HOURS 登記：`script.js:69` 與 `script-en.js:68` 是兩份同值副本，只做文件登記、不重構、不收斂，本節不改 JS、不改時間。
+- **scroll-spy 與今天列**：`.menu-shortcut a` scroll-spy 在英文頁同樣寫 `aria-current="location"` 並切換 `is-current`；營業表今天列的英文 chip 文字為 `Today`（`.today-chip`／`.today-dot`／`tr.is-today`），與中文頁對應但文字不同，本節不改此行為。
+- **與 GTM／地圖閘門分離**：`script-en.js` 不寫 GTM／`dataLayer`；GTM 仍依 2026-12-05 登記為 13 頁官方完整片段（12 production＋404），本節不重複宣稱容器細節、不發明 `G-*`。`visit-en.html` 的地圖閘門仍是該頁 inline script 與其 `<noscript>` 替代導覽，不屬於 `script-en.js`。
+
+### 交叉引用（不重複登記、不擴大宣稱）
+
+- **`notice-bar`**：現況為中文 6 頁有註解公告位（`environment.html` 已還原為 comment-only slot）、英文 6 頁目前無 notice slot，不捏造公告內容，本節不新增元件、不改 CSS；公告政策以計數校正節與各頁現況為準。
+- **1200px 例外**：見上一專門節登記的 `@media (min-width: 921px) and (max-width: 1200px)`，該 query 只直接作用於 `.header .open-now--head`，未直接作用於 `.lang-switch`；基礎斷點仍為 1100／920／680px，1200px 是例外不是新基礎斷點，本節不改 CSS。
+- **`HOURS`**：見上一節——兩份副本同值、只文件不重構；改時間仍須雙檔＋靜態字串＋中英 `data-mobile`＋footer／hours＋JSON-LD 同步，本節不改營業時間數值。
+- **`.map-studio`**：`visit.html`／`visit-en.html` 的 `.map-studio` 第一個明文視覺例外不變，`--map-*` 出了 `.map-studio` 不得使用；本節的 `.lang-switch` 不使用 `--map-*`，亦不因此取得漸層或點陣字例外。
+
+### 本輪界線
+
+- **append-only**：本節追加於檔尾，不改寫舊登記、計數、既有未決文字或歷史行號；若未來再調整，只能在本節之後 append-only 補登。
+- **未改檔案**：本次僅 `DESIGN.md` 本節為本任務變更（加上既有 working tree 先前變更），未改 `styles.css`、`script.js`、`script-en.js`、任一 HTML、`sitemap.xml`、`PRODUCT.md`、`AGENTS.md` 或 `README.md`；未改任何店家事實，未 commit、未 push、未合併。
