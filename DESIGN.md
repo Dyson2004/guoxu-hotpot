@@ -743,3 +743,13 @@ YAML（本檔 `colors:`）與 styles.css `:root` 的對應；值一一全等，�
 
 - **append-only**：本節追加於檔尾，不改寫舊登記、計數、既有未決文字或歷史行號；若未來再調整，只能在本節之後 append-only 補登。
 - **未改檔案**：本次僅 `DESIGN.md` 本節為本任務變更（加上既有 working tree 先前變更），未改 `styles.css`、`script.js`、`script-en.js`、任一 HTML、`sitemap.xml`、`PRODUCT.md`、`AGENTS.md` 或 `README.md`；未改任何店家事實，未 commit、未 push、未合併。
+
+## 2026-12-06 登記：頁首桌機導覽收緊間距＋禁止折行（方案 A，append-only）
+
+本節以 append-only 追加於 `.lang-switch` 登記節之後，不改寫、不重排既有登記。先前 1200px 例外節中「921–1200px 晶片 `max-width:220px`」的文字保留為當時歷史；自本節起，≥1101px 的晶片上限由本節後追加規則中和為 `max-width:none`，921–1100px 仍續用 220px 上限與追加三十一的收緊規則。本節不新增基礎斷點（沿用 1100 的 ≥ 側寫法 `min-width:1101px`）、不新增色票／hex／token、不改圓角、陰影、字級與觸控下限。
+
+- **使用者裁決**：方案 A——收緊間距＋禁止折行，保留 7 項導覽（含 `.lang-switch`）與狀態晶片，不提早收成漢堡、不移除晶片、不折到第二列。
+- **問題成因（靜態估算）**：內頁 header 一列合計（logo＋晶片＋7 項導覽＋CTA＋間距）在容器上限 `min(1140px, 100% - 44px)` 下超出可寬，flex 壓縮連結後 CJK 文字逐字折行；既有防護只涵蓋 921–1100px，1101px 以上無 `nowrap`。首頁晶片在 hero 不在 header，不受影響；受影響為 5 個中文內頁＋5 個英文內頁。本節估算未經渲染量測，不宣稱實測寬度。
+- **新增規則**（`styles.css` 檔尾，緊接 1200px 例外之後）：`@media (min-width:921px)` 時 `.header nav{flex-wrap:nowrap}`、`.header nav a{white-space:nowrap}`，晶片 `flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis` 且圓點 `flex-shrink:0`、文字 span `min-width:0;overflow:hidden;text-overflow:ellipsis`，讓晶片成為唯一的收縮點；`@media (min-width:1101px)` 時 `.navwrap{gap:20px}`、`.header nav{gap:16px}`、`.header nav a{padding-inline:6px}`（`.lang-switch` 維持 `padding-inline:12px`；`aria-current="page"` 貼紙既有較高特異性 `padding-inline:10px` 不受影響）、晶片 `max-width:none` 中和 220px 上限。
+- **不變界線**：≤920px 行為（漢堡、晶片 `data-mobile` 短句、CTA 順序）不變；921–1100px 追加三十一（`gap:14px`／`gap:8px`／`padding-inline:6px`／CTA 內距）與 1200px 例外（220px）仍續用，只新增較寬側的覆蓋；`forced-colors`／`prefers-reduced-motion`／`prefers-contrast`、44px 觸控下限、no-JS 扁平導覽、`.map-studio` 例外與 `--map-*` 隔離均不變；不改任何 HTML／JS／`sitemap.xml`，不 bump `lastmod`／`dateModified`。
+- **驗證界線**：**no rendered claim**、not measured；本次未做 CDP／headless／截圖量測，未宣稱 1101–1920px 視覺通過。靜態檢查僅 `git diff --check` 與 CSS 追加位置確認；實際寬度驗收（1101／1200／1201／1366／1512px、200% 縮放、關 JS、320／360px 不變、無水平捲動）留待使用者同意量測後另案。

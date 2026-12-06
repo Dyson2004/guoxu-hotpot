@@ -1869,3 +1869,50 @@ footer.footer--deep .footer-nav{grid-template-rows:repeat(3,min-content)}
     white-space: nowrap;
   }
 }
+
+/* 2026-12-06 追加：頁首導覽含 .lang-switch 後，桌機 ≥921px 禁止連結折行，
+   ≥1101px 收緊間距讓 logo＋狀態晶片＋7 項導覽＋CTA 在 1140px 容器內單列；
+   空間不足時只讓狀態晶片單行省略，不擠壓導覽文字。append-only，不改上方規則。 */
+@media (min-width: 921px) {
+  .header nav {
+    flex-wrap: nowrap;
+  }
+  .header nav a {
+    white-space: nowrap;
+  }
+  .header .open-now--head {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header .open-now--head .dot {
+    flex-shrink: 0;
+  }
+  .header .open-now--head .open-now-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (min-width: 1101px) {
+  .navwrap {
+    gap: 20px;
+  }
+  .header nav {
+    gap: 16px;
+  }
+  .header nav a {
+    padding-inline: 6px;
+  }
+  .header nav a.lang-switch {
+    padding-inline: 12px;
+  }
+  /* 中和 921–1200px 的 220px 上限：此寬度已收緊間距，晶片上限交回內容寬；
+     921–1100px 的既有收緊規則（追加三十一）與 220px 上限仍續用。 */
+  .header .open-now--head {
+    max-width: none;
+  }
+}
