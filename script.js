@@ -6,6 +6,11 @@
   var toggle = document.getElementById('toggle');
   var nav = document.getElementById('nav');
   if (!toggle || !nav) return;
+  var pointerDown = false;
+  document.addEventListener('pointerdown', function () {
+    pointerDown = true;
+    setTimeout(function () { pointerDown = false; }, 0);
+  });
   function syncToggle(open) {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? '收合選單' : '展開選單');
@@ -35,7 +40,11 @@
     closeMenu(false);
   });
   nav.addEventListener('focusout', function (e) {
-    if (!nav.contains(e.relatedTarget) && e.relatedTarget !== toggle) closeMenu(false);
+    if (!nav.classList.contains('open')) return;
+    if (pointerDown) return;             // 指標路徑交給 click／外點處理
+    if (nav.contains(e.relatedTarget)) return;
+    if (e.relatedTarget === toggle) return;
+    closeMenu(false);                    // 鍵盤 Tab 離開仍會關閉
   });
 })();
 
