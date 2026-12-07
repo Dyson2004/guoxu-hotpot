@@ -6,11 +6,16 @@
   var toggle = document.getElementById('toggle');
   var nav = document.getElementById('nav');
   if (!toggle || !nav) return;
-  var pointerDown = false;
+  var usingKeyboard = false;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') usingKeyboard = true;
+  }, true);
   document.addEventListener('pointerdown', function () {
-    pointerDown = true;
-    setTimeout(function () { pointerDown = false; }, 0);
-  });
+    usingKeyboard = false;
+  }, true);
+  document.addEventListener('touchstart', function () {
+    usingKeyboard = false;
+  }, { capture: true, passive: true });
   function syncToggle(open) {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -20,10 +25,10 @@
     syncToggle(false);
     if (refocus) toggle.focus();
   }
-  toggle.addEventListener('click', function () {
+  toggle.addEventListener('click', function (e) {
     var open = nav.classList.toggle('open');
     syncToggle(open);
-    if (open) {
+    if (open && (usingKeyboard || e.detail === 0)) {
       var first = nav.querySelector('a');
       if (first) first.focus();
     }
@@ -41,11 +46,12 @@
   });
   nav.addEventListener('focusout', function (e) {
     if (!nav.classList.contains('open')) return;
-    if (pointerDown) return;             // Pointer paths are handled by click / outside click.
+    if (!usingKeyboard) return;          // Touch and mouse do not close via focusout.
     if (nav.contains(e.relatedTarget)) return;
     if (e.relatedTarget === toggle) return;
     closeMenu(false);                    // Keyboard Tab-away still closes.
   });
+  window.__menuReady = true;
 })();
 
 /* Category shortcut scroll-spy (menu/guide/pot pages) */

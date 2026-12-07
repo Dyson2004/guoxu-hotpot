@@ -6,11 +6,16 @@
   var toggle = document.getElementById('toggle');
   var nav = document.getElementById('nav');
   if (!toggle || !nav) return;
-  var pointerDown = false;
+  var usingKeyboard = false;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') usingKeyboard = true;
+  }, true);
   document.addEventListener('pointerdown', function () {
-    pointerDown = true;
-    setTimeout(function () { pointerDown = false; }, 0);
-  });
+    usingKeyboard = false;
+  }, true);
+  document.addEventListener('touchstart', function () {
+    usingKeyboard = false;
+  }, { capture: true, passive: true });
   function syncToggle(open) {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? '收合選單' : '展開選單');
@@ -20,10 +25,10 @@
     syncToggle(false);
     if (refocus) toggle.focus();
   }
-  toggle.addEventListener('click', function () {
+  toggle.addEventListener('click', function (e) {
     var open = nav.classList.toggle('open');
     syncToggle(open);
-    if (open) {
+    if (open && (usingKeyboard || e.detail === 0)) {
       var first = nav.querySelector('a');
       if (first) first.focus();
     }
@@ -41,11 +46,12 @@
   });
   nav.addEventListener('focusout', function (e) {
     if (!nav.classList.contains('open')) return;
-    if (pointerDown) return;             // 指標路徑交給 click／外點處理
+    if (!usingKeyboard) return;          // 觸控與滑鼠完全不走 focusout 關閉
     if (nav.contains(e.relatedTarget)) return;
     if (e.relatedTarget === toggle) return;
     closeMenu(false);                    // 鍵盤 Tab 離開仍會關閉
   });
+  window.__menuReady = true;
 })();
 
 /* 分類捷徑 scroll-spy（menu/guide/pot 頁）：只給目前區塊的捷徑加上壓按態，內容不隱藏、關 JS 也照樣能點 */
